@@ -12,7 +12,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="styles/main.css?v=7">
+  <link rel="stylesheet" href="styles/main.css?v=9">
   <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
 </head>
 
@@ -50,43 +50,36 @@
     </nav>
   </header>
 
+  <!-- Full-bleed architectural band so the horizontal seam aligns 100% with the hero box -->
+  <div class="band-row">
+    <div class="grid-shell band-inner">
+      <section class="tile hero-unified" aria-labelledby="hero-heading">
+        <div class="hero-top">
+          <h1 id="hero-heading">
+            <span class="name-accent">Johnson Ko</span> builds AI tools for factories, hardware, and skilled humans.
+          </h1>
+
+          <div class="hero-portrait">
+            <img src="images/profile.png" alt="Portrait of Johnson Ko" width="380" height="440">
+          </div>
+        </div>
+
+        <dl class="hero-status">
+          <div class="status-col">
+            <dt class="status-label">Currently</dt>
+            <dd class="status-text">Data Scientist @ ASML</dd>
+          </div>
+          <div class="status-col">
+            <dt class="status-label">Previously</dt>
+            <dd class="status-text">Design Engineer @ Terex (Genie)</dd>
+          </div>
+        </dl>
+      </section>
+    </div>
+  </div>
+
   <!-- Main Architectural Grid Shell (Unified 1px gap + rounded Nominal-style tiles) -->
   <div class="grid-shell page-frame">
-
-    <!-- Top Hero Row aligned directly to the left rail column -->
-    <section class="hero-band" aria-labelledby="hero-heading">
-      <div class="tile hero-cell hero-cell-id">
-        <h1 id="hero-heading">Johnson Ko</h1>
-        <p class="hero-role">Data Scientist at ASML</p>
-      </div>
-
-      <div class="hero-right">
-        <div class="tile hero-cell hero-cell-bio">
-          <p class="hero-bio">
-            I lead manufacturing AI and machine learning delivery at ASML, combining a mechanical engineering foundation
-            with graduate training in operations research. My work spans factory sensor infrastructure, generative AI
-            tooling, time-series anomaly detection, and process mining to turn physical and enterprise data into
-            production systems.
-          </p>
-          <!-- <div class="hero-actions">
-            <a class="btn btn-secondary" href="cv/HsuShengKo_resume.pdf" target="_blank" rel="noopener noreferrer">
-              Resume
-            </a>
-            <a class="btn btn-secondary" href="https://www.linkedin.com/in/hsushengko/" target="_blank"
-              rel="noopener noreferrer">LinkedIn</a>
-            <a class="btn btn-secondary" href="https://github.com/jko0401" target="_blank"
-              rel="noopener noreferrer">GitHub</a>
-            <a class="btn btn-accent-blue" href="https://www.johnsonko.com" target="_blank" rel="noopener noreferrer">
-              Visuals
-            </a>
-          </div> -->
-        </div>
-
-        <div class="tile hero-cell hero-cell-portrait">
-          <img src="images/profile.png" alt="Portrait of Johnson Ko" width="380" height="440">
-        </div>
-      </div>
-    </section>
 
     <!-- 2-Region Workspace: Sticky Left Progress Rail + Right Content Track -->
     <div class="workspace-grid">

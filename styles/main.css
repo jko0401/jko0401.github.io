@@ -17,10 +17,11 @@
   --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  /* Geometry — Nominal-style rounded tile intersections, milled button corners */
+  /* Geometry — Exact 60px drafting grid multiple (1200px = 20 x 60px) */
   --tile-radius: 10px;
   --control-radius: 2px;
-  --shell-max: 1220px;
+  --grid-cell: 60px;
+  --shell-max: 1200px;
   --rail-width: 280px;
 }
 
@@ -42,12 +43,8 @@ body {
   font-size: 0.975rem;
   line-height: 1.65;
   color: var(--ink-primary);
-  /* Subtle architectural drafting grid on the warm anodized canvas */
+  /* Clean anodized canvas — structural lines are drawn by the actual box seams (0px drift) */
   background-color: var(--bg-canvas);
-  background-image:
-    linear-gradient(to right, #E5E5E0 1px, transparent 1px),
-    linear-gradient(to bottom, #E5E5E0 1px, transparent 1px);
-  background-size: 64px 64px;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -88,13 +85,22 @@ figure {
   margin-inline: auto;
 }
 
+.band-row {
+  border-bottom: 1px solid var(--border-grid);
+}
+
+.band-inner {
+  padding-top: 1px;
+}
+
 /* Unified tile surface: 1px hairline ring + 10px corners on 1px grid gap
    produces exact subpixel alignment and Nominal's signature diamond corner joints */
 .page-frame {
   display: flex;
   flex-direction: column;
   gap: 1px;
-  padding-block: 1px;
+  padding-top: 0;
+  padding-bottom: 1px;
 }
 
 .tile {
@@ -128,7 +134,7 @@ figure {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 3.75rem;
+  height: 59px;
   padding-inline: 2rem;
 }
 
@@ -203,110 +209,75 @@ figure {
 }
 
 /* ==========================================================================
-   Hero Band — Identical rail-width + 1fr track as workspace below (0px drift)
+   Unified Hero Tile — One-liner always beside portrait + Currently/Previously
    ========================================================================== */
 
-.hero-band {
-  display: grid;
-  grid-template-columns: var(--rail-width) minmax(0, 1fr);
-  gap: 1px;
-}
-
-.hero-right {
-  display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(240px, 0.8fr);
-  gap: 1px;
-}
-
-.hero-cell {
-  padding: 2.5rem 2rem;
-}
-
-.hero-cell-id {
+.hero-unified {
+  padding: clamp(2rem, 4.2vw, 3.25rem) clamp(1.25rem, 4vw, 3rem);
   display: flex;
   flex-direction: column;
-  justify-content: flex-start;
-}
-
-.hero-cell-id h1 {
-  font-size: clamp(2.15rem, 3.1vw, 2.75rem);
-  font-weight: 500;
-  line-height: 1.08;
-  letter-spacing: 0;
-  margin-bottom: 0.9rem;
-}
-
-.hero-role {
-  font-size: 0.95rem;
-  line-height: 1.55;
-  color: var(--ink-secondary);
-}
-
-.hero-cell-bio {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 1.75rem;
-}
-
-.hero-bio {
-  color: var(--ink-secondary);
-  max-width: 52ch;
-}
-
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem;
-}
-
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0.55rem 1rem;
-  border-radius: var(--control-radius);
-  font-family: var(--font-sans);
-  font-size: 0.875rem;
-  font-weight: 500;
-  border: 1px solid transparent;
-  transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
-}
-
-.btn-accent-blue {
-  background-color: var(--accent-blue);
-  color: var(--bg-surface);
-}
-
-.btn-accent-blue:hover {
-  background-color: var(--ink-primary);
-  color: var(--bg-surface);
-}
-
-.btn-secondary {
-  background-color: var(--bg-canvas);
-  color: var(--ink-primary);
-  border-color: var(--border-grid);
-}
-
-.btn-secondary:hover {
-  background-color: var(--ink-primary);
-  border-color: var(--ink-primary);
-  color: var(--bg-surface);
-}
-
-.hero-cell-portrait {
-  padding: 1.75rem 1.75rem 0;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
+  gap: clamp(1.5rem, 3vw, 2.25rem);
   overflow: hidden;
 }
 
-.hero-cell-portrait img {
+.hero-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(84px, 19vw, 200px);
+  gap: clamp(1rem, 3.5vw, 3rem);
+  align-items: center;
+}
+
+.hero-top h1 {
+  font-size: clamp(1.35rem, 3.2vw, 2.65rem);
+  font-weight: 500;
+  line-height: 1.22;
+  letter-spacing: 0;
+  max-width: 24ch;
+}
+
+.name-accent {
+  text-decoration: underline;
+  text-decoration-color: var(--accent-orange);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 6px;
+}
+
+.hero-status {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.35fr);
+  gap: 2.25rem;
+  max-width: 72ch;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border-grid);
+}
+
+.status-label {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  margin-bottom: 0.35rem;
+}
+
+.status-text {
+  font-size: 0.925rem;
+  line-height: 1.55;
+  color: var(--ink-primary);
+}
+
+.hero-portrait {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background-color: var(--bg-canvas);
+  border: 1px solid var(--border-grid);
+  border-radius: 6px;
+  padding: 0.5rem 0.5rem 0;
+  overflow: hidden;
+}
+
+.hero-portrait img {
   width: 100%;
-  max-width: 260px;
-  aspect-ratio: 4 / 4.4;
+  aspect-ratio: 1 / 1.08;
   object-fit: cover;
   object-position: top center;
 }
@@ -850,8 +821,6 @@ figure {
    ========================================================================== */
 
 @media (max-width: 960px) {
-  .hero-band,
-  .hero-right,
   .workspace-grid {
     grid-template-columns: 1fr;
   }
@@ -872,7 +841,7 @@ figure {
 
 @media (max-width: 720px) {
   .header-inner,
-  .hero-cell,
+  .hero-unified,
   .section-head,
   .exp-block,
   .bento-cell,
@@ -882,9 +851,14 @@ figure {
     padding-inline: 1.25rem;
   }
 
+  .hero-status,
   .bento-grid,
   .spec-row {
     grid-template-columns: 1fr;
+  }
+
+  .hero-status {
+    gap: 1.25rem;
   }
 
   .edu-cell {
