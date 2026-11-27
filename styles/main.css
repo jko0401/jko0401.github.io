@@ -94,8 +94,7 @@ figure {
   display: flex;
   flex-direction: column;
   gap: 1px;
-  padding-top: 1px;
-  padding-bottom: 0;
+  padding-block: 1px;
 }
 
 .tile {
@@ -728,15 +727,9 @@ figure {
    Footer
    ========================================================================== */
 
-/* Land bottom tiles flush onto the carbon footer with zero exposed grid gap */
-.progress-rail,
-.content-track > :last-child {
-  border-bottom-left-radius: 0;
-  border-bottom-right-radius: 0;
-}
-
 .site-footer {
   margin-top: 0;
+  border-top: 1px solid var(--border-grid);
   background-color: var(--ink-primary);
   color: var(--bg-canvas);
   padding-block: 2.25rem;
