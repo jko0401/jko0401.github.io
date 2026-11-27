@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Johnson Ko — Nominal Design Language Preview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+  <style>
+    /* ========================================================================
+       PREVIEW B — Nominal Design Language
+       Reference: nominal.io (Dark-mode-first hardware intelligence & telemetry)
+       Locked Palette: #0A0B0D, #121419, #242833, #F3F4F6, #949BA8, #3B82F6
+       ======================================================================== */
+    :root {
+      --bg-void: #0A0B0D;
+      --bg-panel: #121419;
+      --border-grid: #242833;
+      --ink-primary: #F3F4F6;
+      --ink-secondary: #949BA8;
+      --accent-blue: #3B82F6;
+      --plate-white: #FFFFFF;
+
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      --radius: 2px;
+      --container-max: 1160px;
+      --gutter: clamp(1.25rem, 4vw, 2.5rem);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 0.975rem;
+      line-height: 1.6;
+      color: var(--ink-primary);
+      background-color: var(--bg-void);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    h1, h2, h3, h4, p, ul, dl, dd, figure {
+      margin: 0;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+    }
+
+    /* Preview switcher bar */
+    .preview-banner {
+      background-color: var(--bg-panel);
+      color: var(--ink-secondary);
+      font-size: 0.825rem;
+      padding-block: 0.6rem;
+      border-bottom: 1px solid var(--border-grid);
+    }
+
+    .preview-banner-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .preview-switcher {
+      display: flex;
+      gap: 1.25rem;
+    }
+
+    .preview-switcher a:hover,
+    .preview-switcher a.is-current {
+      color: var(--ink-primary);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background-color: var(--bg-void);
+      border-bottom: 1px solid var(--border-grid);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 4rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .status-led {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--accent-blue);
+    }
+
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: 1.75rem;
+      font-size: 0.875rem;
+      color: var(--ink-secondary);
+    }
+
+    .site-nav a:hover {
+      color: var(--ink-primary);
+    }
+
+    .nav-cta {
+      padding: 0.45rem 0.95rem;
+      border-radius: var(--radius);
+      background-color: var(--accent-blue);
+      color: var(--ink-primary);
+      font-weight: 500;
+    }
+
+    .nav-cta:hover {
+      background-color: var(--ink-primary);
+      color: var(--bg-void);
+    }
+
+    /* Mission-Control Hero */
+    .hero {
+      padding-block: clamp(3.5rem, 6vw, 5.5rem);
+      border-bottom: 1px solid var(--border-grid);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(240px, 300px);
+      gap: clamp(2rem, 5vw, 4rem);
+      align-items: start;
+    }
+
+    .hero-meta {
+      font-size: 0.875rem;
+      color: var(--ink-secondary);
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 600;
+      line-height: 1.08;
+      letter-spacing: 0;
+      margin-bottom: 1rem;
+    }
+
+    .hero-lead {
+      font-size: 1.125rem;
+      color: var(--ink-secondary);
+      max-width: 58ch;
+      margin-bottom: 2rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.65rem 1.25rem;
+      border-radius: var(--radius);
+      font-size: 0.875rem;
+      font-weight: 500;
+      border: 1px solid transparent;
+      transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
+    }
+
+    .btn-primary {
+      background-color: var(--accent-blue);
+      color: var(--ink-primary);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--ink-primary);
+      color: var(--bg-void);
+    }
+
+    .btn-outline {
+      background-color: var(--bg-panel);
+      color: var(--ink-primary);
+      border-color: var(--border-grid);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--ink-primary);
+    }
+
+    .portrait-plate {
+      background-color: var(--plate-white);
+      border: 1px solid var(--border-grid);
+      border-radius: var(--radius);
+      padding: 0.75rem 0.75rem 0;
+      overflow: hidden;
+    }
+
+    .portrait-plate img {
+      width: 100%;
+      aspect-ratio: 4 / 4.5;
+      object-fit: cover;
+      object-position: top center;
+    }
+
+    /* Telemetry-Style Modular 4-Cell Readout Bar */
+    .telemetry-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      margin-top: 3.5rem;
+      border: 1px solid var(--border-grid);
+      background-color: var(--bg-panel);
+    }
+
+    .telemetry-cell {
+      padding: 1.35rem 1.4rem;
+    }
+
+    .telemetry-cell + .telemetry-cell {
+      border-left: 1px solid var(--border-grid);
+    }
+
+    .telemetry-val {
+      font-family: var(--font-mono);
+      font-size: 1.35rem;
+      font-weight: 500;
+      color: var(--ink-primary);
+      margin-bottom: 0.4rem;
+    }
+
+    .telemetry-label {
+      font-size: 0.84rem;
+      color: var(--ink-secondary);
+      line-height: 1.45;
+    }
+
+    /* Sections */
+    .section {
+      padding-block: clamp(4rem, 6.5vw, 5.75rem);
+      border-bottom: 1px solid var(--border-grid);
+    }
+
+    .section-panel {
+      background-color: var(--bg-panel);
+    }
+
+    .section-title {
+      font-size: clamp(1.45rem, 2.4vw, 1.9rem);
+      font-weight: 600;
+      letter-spacing: 0;
+      margin-bottom: 2.5rem;
+    }
+
+    /* Experience & Projects */
+    .log-list {
+      display: flex;
+      flex-direction: column;
+      gap: 3.25rem;
+    }
+
+    .log-row {
+      display: grid;
+      grid-template-columns: 240px minmax(0, 1fr);
+      gap: 2.5rem;
+      align-items: start;
+    }
+
+    .log-org {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+
+    .log-loc {
+      font-size: 0.875rem;
+      color: var(--ink-secondary);
+      margin-bottom: 0.35rem;
+    }
+
+    .log-date {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--accent-blue);
+    }
+
+    .log-role {
+      font-size: 1.125rem;
+      font-weight: 600;
+      margin-bottom: 0.9rem;
+    }
+
+    .log-bullets {
+      list-style: none;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      color: var(--ink-secondary);
+      max-width: 68ch;
+    }
+
+    .log-bullets li {
+      position: relative;
+      padding-left: 1.15rem;
+    }
+
+    .log-bullets li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.58rem;
+      width: 4px;
+      height: 4px;
+      background-color: var(--accent-blue);
+    }
+
+    .num {
+      font-family: var(--font-mono);
+      font-size: 0.92em;
+      color: var(--ink-primary);
+    }
+
+    /* Gallery Console */
+    .gallery-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 2.5rem;
+    }
+
+    .console-switch {
+      display: inline-flex;
+      border: 1px solid var(--border-grid);
+      background-color: var(--bg-void);
+      border-radius: var(--radius);
+    }
+
+    .console-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-family: var(--font-sans);
+      font-size: 0.875rem;
+      font-weight: 500;
+      padding: 0.55rem 1.1rem;
+      cursor: pointer;
+    }
+
+    .console-btn + .console-btn {
+      border-left: 1px solid var(--border-grid);
+    }
+
+    .console-btn.is-active {
+      background-color: var(--accent-blue);
+      color: var(--ink-primary);
+    }
+
+    .artifact-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.75rem;
+    }
+
+    .artifact-grid.is-hidden {
+      display: none;
+    }
+
+    .artifact-tile {
+      background-color: var(--bg-void);
+      border: 1px solid var(--border-grid);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .artifact-stage {
+      aspect-ratio: 16 / 10;
+      background-color: var(--plate-white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      border-bottom: 1px solid var(--border-grid);
+    }
+
+    .artifact-stage.is-dark {
+      background-color: var(--bg-void);
+      padding: 0;
+    }
+
+    .artifact-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .artifact-stage.is-dark img {
+      object-fit: cover;
+    }
+
+    .artifact-meta {
+      padding: 1.1rem 1.25rem;
+    }
+
+    .artifact-name {
+      font-size: 0.975rem;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+
+    .artifact-note {
+      font-size: 0.875rem;
+      color: var(--ink-secondary);
+    }
+
+    /* Spec Matrix */
+    .spec-grid {
+      border-top: 1px solid var(--border-grid);
+    }
+
+    .spec-item {
+      display: grid;
+      grid-template-columns: 240px minmax(0, 1fr);
+      gap: 2.5rem;
+      padding-block: 1.1rem;
+      border-bottom: 1px solid var(--border-grid);
+    }
+
+    .spec-k {
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .spec-v {
+      font-size: 0.9rem;
+      color: var(--ink-secondary);
+    }
+
+    /* Footer */
+    .site-footer {
+      padding-block: 2.5rem;
+      font-size: 0.875rem;
+      color: var(--ink-secondary);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .footer-links a:hover {
+      color: var(--ink-primary);
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid,
+      .telemetry-strip,
+      .log-row,
+      .artifact-grid,
+      .spec-item {
+        grid-template-columns: 1fr;
+      }
+
+      .telemetry-cell + .telemetry-cell {
+        border-left: 0;
+        border-top: 1px solid var(--border-grid);
+      }
+
+      .site-nav {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Non-production preview switcher -->
+  <div class="preview-banner">
+    <div class="container preview-banner-inner">
+      <span>Design Preview B — Nominal language (Dark Hardware Intelligence)</span>
+      <div class="preview-switcher">
+        <a href="../index.html">Live (Teenage Engineering)</a>
+        <a href="pocket.html">Preview A: Pocket</a>
+        <a class="is-current" href="nominal.html">Preview B: Nominal</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#">
+        <span class="status-led" aria-hidden="true"></span>
+        <span>Johnson Ko</span>
+      </a>
+      <nav class="site-nav">
+        <a href="#experience">Experience</a>
+        <a href="#archive">Systems</a>
+        <a href="#specs">Specs</a>
+        <a class="nav-cta" href="../cv/HsuShengKo_resume.pdf" target="_blank" rel="noopener noreferrer">Resume PDF</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <p class="hero-meta">Brooklyn, NY &middot; Manufacturing AI, Operations Research &amp; Mechanical Systems</p>
+            <h1>Johnson Ko</h1>
+            <p class="hero-lead">
+              Lead Data Scientist (Manufacturing AI/ML Product Owner) at ASML. I architect production sensor pipelines,
+              anomaly detection, process mining, and applied GenAI systems grounded in mechanical engineering and
+              operations research.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="../cv/HsuShengKo_resume.pdf" target="_blank" rel="noopener noreferrer">View Resume PDF</a>
+              <a class="btn btn-outline" href="mailto:hk3176@columbia.edu">Email</a>
+              <a class="btn btn-outline" href="https://www.linkedin.com/in/hsushengko/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              <a class="btn btn-outline" href="https://github.com/jko0401" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </div>
+          </div>
+          <div class="portrait-plate">
+            <img src="../images/profile.png" alt="Portrait of Johnson Ko">
+          </div>
+        </div>
+
+        <dl class="telemetry-strip">
+          <div class="telemetry-cell">
+            <dt class="telemetry-val">~$5M</dt>
+            <dd class="telemetry-label">Manufacturing AI/ML roadmap directed across Engineering, Ops, and IT</dd>
+          </div>
+          <div class="telemetry-cell">
+            <dt class="telemetry-val">~$1.8M</dt>
+            <dd class="telemetry-label">Estimated labor savings from production GenAI work-instruction synthesis</dd>
+          </div>
+          <div class="telemetry-cell">
+            <dt class="telemetry-val">4w &rarr; 3d</dt>
+            <dd class="telemetry-label">PLC-to-Azure IoT equipment onboarding time via RACI &amp; SLAs</dd>
+          </div>
+          <div class="telemetry-cell">
+            <dt class="telemetry-val">-69%</dt>
+            <dd class="telemetry-label">NYPD emergency response time in discrete-event dispatch simulation</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section" id="experience">
+      <div class="container">
+        <h2 class="section-title">Experience</h2>
+        <div class="log-list">
+          <article class="log-row">
+            <div>
+              <h3 class="log-org">ASML</h3>
+              <p class="log-loc">Wilton, CT</p>
+              <p class="log-date">Jan 2023 &ndash; Present</p>
+            </div>
+            <div>
+              <h4 class="log-role">Lead Data Scientist (Manufacturing AI/ML Product Owner)</h4>
+              <ul class="log-bullets">
+                <li>Directed the manufacturing AI/ML technical roadmap and delivery schedule for a <span class="num">~$5M</span> portfolio across Engineering, Operations, and IT.</li>
+                <li>Led end-to-end delivery of a time-series anomaly detection system from prototype to production alerting, preventing <span class="num">~$300K</span> in rework and scrap.</li>
+                <li>Delivered the factory's first production GenAI training document application, realizing <span class="num">~$1.8M</span> in estimated engineering labor savings.</li>
+                <li>Served as technical SME for PLC-to-Azure factory IoT infrastructure; established RACI governance and segment SLAs cutting onboarding from <span class="num">4 weeks to 3 days</span>.</li>
+                <li>Led two data engineers and partnered with software developers on UAT, tiered releases, and pipeline latency bottlenecks.</li>
+                <li>Productized Celonis and SAP process mining capabilities, cutting scrap cycle time by <span class="num">2 weeks</span> and freeing <span class="num">~$500K</span> in working capital.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="log-row">
+            <div>
+              <h3 class="log-org">Terex Aerial Work Platforms (Genie)</h3>
+              <p class="log-loc">Redmond, WA</p>
+              <p class="log-date">May 2018 &ndash; Apr 2020</p>
+            </div>
+            <div>
+              <h4 class="log-role">Design Engineer</h4>
+              <ul class="log-bullets">
+                <li>Directed cross-site component validation across <span class="num">5</span> global manufacturing facilities, delivering ahead of schedule with <span class="num">~$100K</span> in cost savings.</li>
+                <li>Built and deployed a production end-of-line quality and weight verification tool.</li>
+                <li>Constructed a steel component pricing Random Forest model boosting prediction accuracy from <span class="num">70% to 94%</span>.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-panel" id="archive">
+      <div class="container">
+        <div class="gallery-top">
+          <h2 class="section-title" style="margin-bottom: 0;">Hardware &amp; telemetry archive</h2>
+          <div class="console-switch" role="tablist">
+            <button class="console-btn is-active" type="button" data-tab="data">Data &amp; tools</button>
+            <button class="console-btn" type="button" data-tab="mechanical">Mechanical hardware</button>
+          </div>
+        </div>
+
+        <div class="artifact-grid" id="panel-data">
+          <figure class="artifact-tile">
+            <div class="artifact-stage">
+              <img src="../images/genie-unitandon.PNG" alt="Genie end of line weight check tool">
+            </div>
+            <figcaption class="artifact-meta">
+              <p class="artifact-name">End-of-line weight &amp; configuration check</p>
+              <p class="artifact-note">Production tool validating scanned machine weights against a 3,000+ row tolerance database.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="artifact-tile">
+            <div class="artifact-stage">
+              <img src="../images/bom-tool.PNG" alt="ERP BOM comparison tool">
+            </div>
+            <figcaption class="artifact-meta">
+              <p class="artifact-name">ERP bill of materials diff tool</p>
+              <p class="artifact-note">Flask application querying live ERP BOM hierarchies with structured Excel export.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="artifact-tile">
+            <div class="artifact-stage">
+              <img src="../images/capstone-clt.PNG" alt="MATLAB Classical Laminate Theory validation plot">
+            </div>
+            <figcaption class="artifact-meta">
+              <p class="artifact-name">Composite laminate deflection validation</p>
+              <p class="artifact-note">MATLAB CLT curve vs. physical Instron 3-point bend test data (&lt;10% error).</p>
+            </figcaption>
+          </figure>
+
+          <figure class="artifact-tile">
+            <div class="artifact-stage is-dark">
+              <img src="../images/trap-dash.PNG" alt="Dash Plotly audio feature dashboard">
+            </div>
+            <figcaption class="artifact-meta">
+              <p class="artifact-name">Audio feature exploration dashboard</p>
+              <p class="artifact-note">Dash Plotly + PostgreSQL analytics app combining Spotify and YouTube datasets.</p>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="artifact-grid is-hidden" id="panel-mechanical">
+          <figure class="artifact-tile">
+            <div class="artifact-stage">
+              <img src="../images/t29-assy.PNG" alt="UWFSAE T29 drivetrain CAD">
+            </div>
+            <figcaption class="artifact-meta">
+              <p class="artifact-name">UWFSAE T29 electric drivetrain</p>
+              <p class="artifact-note">Dual EMRAX 188 motors and outboard planetary gearboxes for stiffness and serviceability.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="artifact-tile">
+            <div class="artifact-stage is-dark">
+              <img src="../images/t28-gbox-cnc.PNG" alt="CNC machined gearbox mounting plate">
+            </div>
+            <figcaption class="artifact-meta">
+              <p class="artifact-name">Haas CNC gearbox mounting plate</p>
+              <p class="artifact-note">Multi-setup milled aluminum structural plate for Formula SAE electric vehicle.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="artifact-tile">
+            <div class="artifact-stage is-dark">
+              <img src="../images/t28-motorgbox-analysis.PNG" alt="ANSYS structural FEA of motor mounts">
+            </div>
+            <figcaption class="artifact-meta">
+              <p class="artifact-name">Drivetrain mount structural FEA</p>
+              <p class="artifact-note">ANSYS von-Mises stress validation under 2.5G cornering, 3G bump, and full motor torque.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="artifact-tile">
+            <div class="artifact-stage">
+              <img src="../images/spindle-test-fixture.PNG" alt="Steer yoke fatigue test fixture CAD">
+            </div>
+            <figcaption class="artifact-meta">
+              <p class="artifact-name">Steer yoke fatigue test fixture</p>
+              <p class="artifact-note">Hydraulic reverse-loading test rig benchmarking pre-heated vs. non-pre-heated weld fatigue.</p>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="specs">
+      <div class="container">
+        <h2 class="section-title">Education &amp; technical stack</h2>
+        <dl class="spec-grid">
+          <div class="spec-item">
+            <dt class="spec-k">Columbia University</dt>
+            <dd class="spec-v">M.S., Operations Research (Dec 2022) &mdash; Optimization, Simulation, Machine Learning, Deep Learning, Logistics</dd>
+          </div>
+          <div class="spec-item">
+            <dt class="spec-k">University of Washington</dt>
+            <dd class="spec-v">B.S., Mechanical Engineering (Mar 2018) &mdash; Formula SAE Drivetrain Team Lead</dd>
+          </div>
+          <div class="spec-item">
+            <dt class="spec-k">Certifications</dt>
+            <dd class="spec-v">NCEES EIT, Databricks Certified Machine Learning Associate</dd>
+          </div>
+          <div class="spec-item">
+            <dt class="spec-k">Data &amp; Infrastructure</dt>
+            <dd class="spec-v">Python, SQL, Applied GenAI / LLMs / RAG, Azure DevOps, Databricks, MLflow, SAP S/4HANA, Qdrant, Celonis, Grafana</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Johnson (Hsu-Sheng) Ko &middot; Brooklyn, NY</span>
+      <div class="footer-links">
+        <a href="mailto:hk3176@columbia.edu">hk3176@columbia.edu</a>
+        <a href="https://www.linkedin.com/in/hsushengko/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://github.com/jko0401" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const btns = document.querySelectorAll("[data-tab]");
+    const views = {
+      data: document.getElementById("panel-data"),
+      mechanical: document.getElementById("panel-mechanical"),
+    };
+    btns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        btns.forEach((b) => b.classList.toggle("is-active", b === btn));
+        Object.entries(views).forEach(([k, v]) => v.classList.toggle("is-hidden", k !== btn.dataset.tab));
+      });
+    });
+  </script>
+</body>
+
+</html>

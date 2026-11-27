@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Johnson Ko — Analogue Pocket Language Preview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+  <style>
+    /* ========================================================================
+       PREVIEW A — Analogue Pocket Design Language
+       Reference: analogue.co/pocket (Monochrome industrial minimal-luxury)
+       Locked Palette: #FFFFFF, #F7F7F7, #0B0B0B, #6E6E73, #E5E5E5 (zero loud accents)
+       ======================================================================== */
+    :root {
+      --bg-white: #FFFFFF;
+      --bg-silver: #F7F7F7;
+      --bg-obsidian: #0B0B0B;
+      --ink-dark: #0B0B0B;
+      --ink-muted: #6E6E73;
+      --ink-light: #F7F7F7;
+      --ink-light-muted: #9A9AA0;
+      --hairline: #E5E5E5;
+      --hairline-dark: #242426;
+
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+      --radius: 0px;
+      --container-max: 1080px;
+      --gutter: clamp(1.5rem, 5vw, 3.5rem);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      line-height: 1.65;
+      color: var(--ink-dark);
+      background-color: var(--bg-white);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    h1, h2, h3, h4, p, ul, dl, dd, figure {
+      margin: 0;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+    }
+
+    /* Preview switcher bar */
+    .preview-banner {
+      background-color: var(--bg-obsidian);
+      color: var(--ink-light);
+      font-size: 0.825rem;
+      padding-block: 0.6rem;
+      border-bottom: 1px solid var(--hairline-dark);
+    }
+
+    .preview-banner-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .preview-switcher {
+      display: flex;
+      gap: 1.25rem;
+    }
+
+    .preview-switcher a {
+      color: var(--ink-light-muted);
+    }
+
+    .preview-switcher a.is-current,
+    .preview-switcher a:hover {
+      color: var(--bg-white);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    /* Minimal gallery header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background-color: var(--bg-white);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 4.5rem;
+    }
+
+    .brand {
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      font-size: 0.875rem;
+      color: var(--ink-muted);
+    }
+
+    .site-nav a:hover {
+      color: var(--ink-dark);
+    }
+
+    .site-nav .nav-resume {
+      color: var(--ink-dark);
+      font-weight: 500;
+      border-bottom: 1px solid var(--ink-dark);
+      padding-bottom: 2px;
+    }
+
+    /* Centered Editorial Monograph Hero */
+    .hero {
+      padding-block: clamp(5rem, 10vw, 8.5rem) clamp(4rem, 7vw, 6rem);
+      text-align: center;
+      background-color: var(--bg-white);
+    }
+
+    .hero-portrait {
+      width: 120px;
+      height: 120px;
+      margin: 0 auto 2.25rem;
+      background-color: var(--bg-silver);
+      border: 1px solid var(--hairline);
+      overflow: hidden;
+    }
+
+    .hero-portrait img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.75rem, 6vw, 4.75rem);
+      font-weight: 300;
+      line-height: 1.08;
+      letter-spacing: 0;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1.1rem, 1.8vw, 1.35rem);
+      font-weight: 400;
+      color: var(--ink-muted);
+      max-width: 38ch;
+      margin: 0 auto 2.5rem;
+      line-height: 1.5;
+    }
+
+    .hero-actions {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.8rem 1.75rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      border: 1px solid var(--ink-dark);
+      transition: background-color 140ms ease, color 140ms ease;
+    }
+
+    .btn-solid {
+      background-color: var(--ink-dark);
+      color: var(--bg-white);
+    }
+
+    .btn-solid:hover {
+      background-color: var(--bg-white);
+      color: var(--ink-dark);
+    }
+
+    .btn-ghost {
+      background-color: var(--bg-white);
+      color: var(--ink-dark);
+    }
+
+    .btn-ghost:hover {
+      background-color: var(--ink-dark);
+      color: var(--bg-white);
+    }
+
+    /* Full-bleed Obsidian Spotlight Showcase (Signature Analogue Pocket contrast) */
+    .spotlight-band {
+      background-color: var(--bg-obsidian);
+      color: var(--ink-light);
+      padding-block: clamp(5rem, 9vw, 8rem);
+    }
+
+    .spotlight-intro {
+      max-width: 58ch;
+      margin: 0 auto 4rem;
+      text-align: center;
+    }
+
+    .spotlight-intro h2 {
+      font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+      font-weight: 300;
+      line-height: 1.2;
+      margin-bottom: 1.25rem;
+    }
+
+    .spotlight-intro p {
+      color: var(--ink-light-muted);
+      font-size: 1.05rem;
+    }
+
+    .metrics-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 2rem;
+      padding-top: 3rem;
+      border-top: 1px solid var(--hairline-dark);
+    }
+
+    .metric-val {
+      font-family: var(--font-mono);
+      font-size: clamp(1.4rem, 2.2vw, 1.85rem);
+      font-weight: 400;
+      color: var(--bg-white);
+      margin-bottom: 0.5rem;
+    }
+
+    .metric-desc {
+      font-size: 0.875rem;
+      color: var(--ink-light-muted);
+      line-height: 1.5;
+    }
+
+    /* Studio White & Silver Editorial Sections */
+    .section {
+      padding-block: clamp(5rem, 8vw, 7.5rem);
+    }
+
+    .section-silver {
+      background-color: var(--bg-silver);
+    }
+
+    .section-white {
+      background-color: var(--bg-white);
+    }
+
+    .section-heading {
+      font-size: clamp(1.65rem, 2.8vw, 2.25rem);
+      font-weight: 300;
+      line-height: 1.2;
+      margin-bottom: 3.5rem;
+    }
+
+    /* Experience & Education Monograph Rows */
+    .record-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 4.5rem;
+    }
+
+    .record-grid {
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr);
+      gap: 3rem;
+      align-items: start;
+    }
+
+    .record-org {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+
+    .record-loc {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      margin-bottom: 0.4rem;
+    }
+
+    .record-date {
+      font-family: var(--font-mono);
+      font-size: 0.825rem;
+      color: var(--ink-muted);
+    }
+
+    .record-title {
+      font-size: 1.25rem;
+      font-weight: 500;
+      margin-bottom: 1.25rem;
+    }
+
+    .record-bullets {
+      list-style: none;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      color: var(--ink-muted);
+      max-width: 62ch;
+    }
+
+    .record-bullets strong {
+      color: var(--ink-dark);
+      font-weight: 500;
+    }
+
+    /* Gallery Monograph — Large Museum-Grade Object Plates */
+    .lookbook-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 3.5rem;
+    }
+
+    .lookbook-tabs {
+      display: inline-flex;
+      gap: 1.75rem;
+    }
+
+    .lookbook-tab {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      padding: 0 0 0.35rem;
+      font-family: var(--font-sans);
+      font-size: 0.925rem;
+      color: var(--ink-muted);
+      cursor: pointer;
+      border-bottom: 1px solid transparent;
+    }
+
+    .lookbook-tab.is-active {
+      color: var(--ink-dark);
+      font-weight: 500;
+      border-bottom-color: var(--ink-dark);
+    }
+
+    .lookbook-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 3rem;
+    }
+
+    .lookbook-grid.is-hidden {
+      display: none;
+    }
+
+    .plate-media {
+      aspect-ratio: 4 / 3;
+      background-color: var(--bg-white);
+      border: 1px solid var(--hairline);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .plate-media.is-photo {
+      padding: 0;
+      background-color: var(--bg-obsidian);
+    }
+
+    .plate-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .plate-media.is-photo img {
+      object-fit: cover;
+    }
+
+    .plate-title {
+      font-size: 1.05rem;
+      font-weight: 500;
+      margin-bottom: 0.35rem;
+    }
+
+    .plate-caption {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      max-width: 48ch;
+    }
+
+    /* Monochrome Technical Specification Table */
+    .spec-table {
+      border-top: 1px solid var(--hairline);
+    }
+
+    .spec-line {
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr);
+      gap: 3rem;
+      padding-block: 1.35rem;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .spec-label {
+      font-size: 0.925rem;
+      font-weight: 500;
+    }
+
+    .spec-value {
+      font-size: 0.925rem;
+      color: var(--ink-muted);
+    }
+
+    /* Footer */
+    .site-footer {
+      background-color: var(--bg-white);
+      border-top: 1px solid var(--hairline);
+      padding-block: 3rem;
+      font-size: 0.875rem;
+      color: var(--ink-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 1.75rem;
+    }
+
+    .footer-links a:hover {
+      color: var(--ink-dark);
+    }
+
+    @media (max-width: 860px) {
+      .metrics-row,
+      .lookbook-grid,
+      .record-grid,
+      .spec-line {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+      }
+
+      .site-nav {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Non-production preview switcher -->
+  <div class="preview-banner">
+    <div class="container preview-banner-inner">
+      <span>Design Preview A — Analogue Pocket language (Monochrome Monograph)</span>
+      <div class="preview-switcher">
+        <a href="../index.html">Live (Teenage Engineering)</a>
+        <a class="is-current" href="pocket.html">Preview A: Pocket</a>
+        <a href="nominal.html">Preview B: Nominal</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#">Johnson Ko</a>
+      <nav class="site-nav">
+        <a href="#experience">Experience</a>
+        <a href="#archive">Archive</a>
+        <a href="#specs">Specifications</a>
+        <a class="nav-resume" href="../cv/HsuShengKo_resume.pdf" target="_blank" rel="noopener noreferrer">Resume PDF</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-portrait">
+          <img src="../images/profile.png" alt="Portrait of Johnson Ko">
+        </div>
+        <h1>Johnson Ko</h1>
+        <p class="hero-subtitle">
+          Lead Data Scientist at ASML. Mechanical engineering, operations research, and industrial AI systems.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-solid" href="../cv/HsuShengKo_resume.pdf" target="_blank" rel="noopener noreferrer">Resume PDF</a>
+          <a class="btn btn-ghost" href="mailto:hk3176@columbia.edu">Email</a>
+          <a class="btn btn-ghost" href="https://www.linkedin.com/in/hsushengko/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a class="btn btn-ghost" href="https://github.com/jko0401" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="spotlight-band">
+      <div class="container">
+        <div class="spotlight-intro">
+          <h2>Precision engineering meets production intelligence</h2>
+          <p>
+            From CNC-machined Formula SAE drivetrains and global equipment validation at Terex to directing ASML's
+            manufacturing AI/ML roadmap—every system is built for measurable factory reality.
+          </p>
+        </div>
+
+        <dl class="metrics-row">
+          <div>
+            <dt class="metric-val">~$5M</dt>
+            <dd class="metric-desc">Manufacturing AI/ML roadmap directed across Engineering, Operations, and IT</dd>
+          </div>
+          <div>
+            <dt class="metric-val">~$1.8M</dt>
+            <dd class="metric-desc">Estimated labor savings from production GenAI training document pipelines</dd>
+          </div>
+          <div>
+            <dt class="metric-val">4 wks &rarr; 3 days</dt>
+            <dd class="metric-desc">IoT sensor onboarding reduction via PLC-to-Azure governance and SLAs</dd>
+          </div>
+          <div>
+            <dt class="metric-val">69%</dt>
+            <dd class="metric-desc">Emergency response reduction in NYPD discrete-event dispatch simulation</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section section-white" id="experience">
+      <div class="container">
+        <h2 class="section-heading">Experience</h2>
+        <div class="record-stack">
+          <article class="record-grid">
+            <div>
+              <h3 class="record-org">ASML</h3>
+              <p class="record-loc">Wilton, CT</p>
+              <p class="record-date">Jan 2023 &ndash; Present</p>
+            </div>
+            <div>
+              <h4 class="record-title">Lead Data Scientist (Manufacturing AI/ML Product Owner)</h4>
+              <ul class="record-bullets">
+                <li>Directed the manufacturing AI/ML technical roadmap and delivery schedule for a <strong>~$5M</strong> portfolio across Engineering, Operations, and IT.</li>
+                <li>Led end-to-end delivery of a production time-series anomaly detection system validated against real factory incidents, preventing <strong>~$300K</strong> in rework and scrap.</li>
+                <li>Delivered the factory's first production GenAI training document application, realizing <strong>~$1.8M</strong> in estimated engineering labor savings.</li>
+                <li>Established cross-team RACI governance and SLAs for PLC-to-Azure factory IoT pipelines, cutting equipment onboarding from <strong>4 weeks to 3 days</strong>.</li>
+                <li>Productized Celonis and SAP process mining dashboards, reducing scrap cycle time by <strong>2 weeks</strong> and freeing <strong>~$500K</strong> in working capital.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="record-grid">
+            <div>
+              <h3 class="record-org">Terex Aerial Work Platforms (Genie)</h3>
+              <p class="record-loc">Redmond, WA</p>
+              <p class="record-date">May 2018 &ndash; Apr 2020</p>
+            </div>
+            <div>
+              <h4 class="record-title">Design Engineer</h4>
+              <ul class="record-bullets">
+                <li>Directed cross-site component validation across <strong>5</strong> global manufacturing facilities, delivering ahead of schedule with <strong>~$100K</strong> in additional savings.</li>
+                <li>Built and deployed a production end-of-line quality and weight verification tool.</li>
+                <li>Constructed a Random Forest pricing model raising steel component price prediction accuracy from <strong>70% to 94%</strong>.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-silver" id="archive">
+      <div class="container">
+        <div class="lookbook-header">
+          <h2 class="section-heading" style="margin-bottom: 0;">Selected objects &amp; systems</h2>
+          <div class="lookbook-tabs" role="tablist">
+            <button class="lookbook-tab is-active" type="button" data-tab="mechanical">Mechanical hardware</button>
+            <button class="lookbook-tab" type="button" data-tab="data">Data &amp; software</button>
+          </div>
+        </div>
+
+        <div class="lookbook-grid" id="panel-mechanical">
+          <figure>
+            <div class="plate-media">
+              <img src="../images/t29-assy.PNG" alt="UWFSAE T29 electric drivetrain CAD assembly">
+            </div>
+            <figcaption>
+              <p class="plate-title">UWFSAE T29 electric drivetrain</p>
+              <p class="plate-caption">Dual EMRAX 188 motors and outboard planetary gearboxes engineered for stiffness and independent serviceability.</p>
+            </figcaption>
+          </figure>
+
+          <figure>
+            <div class="plate-media is-photo">
+              <img src="../images/t28-gbox-cnc.PNG" alt="Haas CNC machined aluminum gearbox mounting plate">
+            </div>
+            <figcaption>
+              <p class="plate-title">Haas CNC gearbox mounting plate</p>
+              <p class="plate-caption">Multi-setup pocketed aluminum structural plate machined for the Formula SAE electric drivetrain.</p>
+            </figcaption>
+          </figure>
+
+          <figure>
+            <div class="plate-media">
+              <img src="../images/spindle-test-fixture.PNG" alt="Steer yoke fatigue test fixture CAD">
+            </div>
+            <figcaption>
+              <p class="plate-title">Steer yoke fatigue test fixture</p>
+              <p class="plate-caption">Cylinder-actuated reverse-loading rig designed to benchmark weld pre-heat fatigue life at Terex.</p>
+            </figcaption>
+          </figure>
+
+          <figure>
+            <div class="plate-media">
+              <img src="../images/capstone-model.PNG" alt="FSAE composite battery box CAD">
+            </div>
+            <figcaption>
+              <p class="plate-title">FSAE composite battery enclosure</p>
+              <p class="plate-caption">Carbon-fiber, foam-core, and Kevlar enclosure achieving a 13% mass reduction over aluminum.</p>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="lookbook-grid is-hidden" id="panel-data">
+          <figure>
+            <div class="plate-media">
+              <img src="../images/genie-unitandon.PNG" alt="End of line weight check tool">
+            </div>
+            <figcaption>
+              <p class="plate-title">End-of-line quality &amp; weight check</p>
+              <p class="plate-caption">Shop-floor production tool validating machine weights against a 3,000+ row engineering database.</p>
+            </figcaption>
+          </figure>
+
+          <figure>
+            <div class="plate-media">
+              <img src="../images/bom-tool.PNG" alt="ERP BOM comparison tool">
+            </div>
+            <figcaption>
+              <p class="plate-title">ERP BOM comparison tool</p>
+              <p class="plate-caption">Flask web utility querying live ERP hierarchies to diff parts and quantities with Excel export.</p>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-white" id="specs">
+      <div class="container">
+        <h2 class="section-heading">Specifications &amp; education</h2>
+        <dl class="spec-table">
+          <div class="spec-line">
+            <dt class="spec-label">Columbia University</dt>
+            <dd class="spec-value">M.S., Operations Research (Dec 2022) &mdash; Optimization, Simulation, Machine Learning, Deep Learning, Logistics</dd>
+          </div>
+          <div class="spec-line">
+            <dt class="spec-label">University of Washington</dt>
+            <dd class="spec-value">B.S., Mechanical Engineering (Mar 2018) &mdash; Formula SAE Drivetrain Team Lead (3rd overall nationally)</dd>
+          </div>
+          <div class="spec-line">
+            <dt class="spec-label">Certifications</dt>
+            <dd class="spec-value">NCEES EIT, Databricks Certified Machine Learning Associate</dd>
+          </div>
+          <div class="spec-line">
+            <dt class="spec-label">Stack</dt>
+            <dd class="spec-value">Python, SQL, Applied GenAI / RAG, Azure DevOps, Databricks, MLflow, SAP S/4HANA, Celonis, Qdrant, SolidWorks, ANSYS</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Johnson (Hsu-Sheng) Ko &middot; Brooklyn, NY</span>
+      <div class="footer-links">
+        <a href="mailto:hk3176@columbia.edu">hk3176@columbia.edu</a>
+        <a href="https://www.linkedin.com/in/hsushengko/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://github.com/jko0401" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const tabs = document.querySelectorAll("[data-tab]");
+    const panels = {
+      mechanical: document.getElementById("panel-mechanical"),
+      data: document.getElementById("panel-data"),
+    };
+    tabs.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        tabs.forEach((t) => t.classList.toggle("is-active", t === btn));
+        Object.entries(panels).forEach(([k, p]) => p.classList.toggle("is-hidden", k !== btn.dataset.tab));
+      });
+    });
+  </script>
+</body>
+
+</html>
