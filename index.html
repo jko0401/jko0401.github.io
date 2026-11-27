@@ -1,882 +1,555 @@
 <!DOCTYPE html>
-<html lang="en-US">
+<html lang="en">
 
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Hsu-Sheng (Johnson) Ko - Resume & Portfolio</title>
-  <meta name="description" content="Johnson (Hsu-Sheng) Ko - Data Scientist" />
-  <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700,200" rel="stylesheet">
-  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.8.1/css/all.css"
-    integrity="sha384-50oBUHEmvpQ+1lW4y57PTFmhCaXp0ML5d60M1M7uH2+nqUivzIebhndOJK28anvf" crossorigin="anonymous">
-  <link href="css/aos.css" rel="stylesheet">
-  <link href="css/bootstrap.min.css" rel="stylesheet">
-  <link href="styles/main.css" rel="stylesheet">
-
-  <link rel="shortcut icon" href="favicon.ico" type="image/x-icon" />
-
+  <title>Johnson Ko — Lead Data Scientist &amp; Mechanical Engineer</title>
+  <meta name="description"
+    content="Portfolio of Johnson (Hsu-Sheng) Ko — Lead Data Scientist combining mechanical engineering, operations research, and manufacturing AI/ML." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="styles/main.css?v=6">
+  <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
 </head>
 
 <body id="top">
-  <header>
-    <div class="profile-page sidebar-collapse">
-      <nav class="navbar navbar-expand-lg fixed-top navbar-transparent bg-primary" color-on-scroll="400">
-        <div class="container">
-          <div class="navbar-translate"><a class="navbar-brand" href="#" rel="tooltip">Johnson Ko</a>
-            <button class="navbar-toggler navbar-toggler" type="button" data-toggle="collapse" data-target="#navigation"
-              aria-controls="navigation" aria-expanded="false" aria-label="Toggle navigation"><span
-                class="navbar-toggler-bar bar1"></span><span class="navbar-toggler-bar bar2"></span><span
-                class="navbar-toggler-bar bar3"></span></button>
-          </div>
-          <div class="collapse navbar-collapse justify-content-end" id="navigation">
-            <ul class="navbar-nav">
-              <li class="nav-item"><a class="nav-link smooth-scroll" href="#about">About</a></li>
-              <li class="nav-item"><a class="nav-link smooth-scroll" href="#experience">Experience</a></li>
-              <li class="nav-item"><a class="nav-link smooth-scroll" href="#extra">Extra-Curricular</a></li>
-              <li class="nav-item"><a class="nav-link smooth-scroll" href="#education">Education</a></li>
-              <li class="nav-item"><a class="nav-link smooth-scroll" href="#projects">Projects</a></li>
-              <li class="nav-item"><a class="nav-link smooth-scroll" href="#skill">Skills</a></li>
-              <li class="nav-item"><a class="nav-link smooth-scroll" href="#portfolio">Portfolio</a></li>
-            </ul>
-          </div>
-        </div>
+  <!-- Minimal Sticky Top Bar -->
+  <header class="site-header">
+    <div class="grid-shell header-inner">
+      <a class="brand" href="#top">
+        <span class="signal-dot" aria-hidden="true"></span>
+        <span>Johnson Ko</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav"
+        aria-label="Toggle navigation menu">
+        Menu
+      </button>
+
+      <nav class="header-links" aria-label="External links">
+        <a href="https://www.linkedin.com/in/hsushengko/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://github.com/jko0401" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="cv/HsuShengKo_resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
+        <!-- TODO: replace href with your visuals portfolio URL -->
+        <a class="header-visuals" href="#visuals" target="_blank" rel="noopener noreferrer">Visuals</a>
       </nav>
     </div>
+
+    <!-- Mobile Section Drawer -->
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
+      <a href="#experience">Experience</a>
+      <a href="#projects">Selected projects</a>
+      <a href="#gallery">Engineering &amp; data archive</a>
+      <a href="#education">Education</a>
+      <a href="#specs">Technical specifications</a>
+      <a href="cv/HsuShengKo_resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
+      <a class="mobile-visuals" href="#visuals" target="_blank" rel="noopener noreferrer">Visuals</a>
+    </nav>
   </header>
-  <div class="page-content">
-    <div>
-      <div class="profile-page">
-        <div class="wrapper">
-          <div class="page-header page-header-small" filter-color="#0066ff">
-            <div class="page-header-image" data-parallax="true" style="background-image: url('images/IMG_3309.jpg');">
-            </div>
-            <div class="container">
-              <div class="content-center">
-                <div class="cc-profile-image"><a href="#"><img src="images/profile.png" alt="Profile" /></a></div>
-                <div class="h2 title">Johnson (Hsu-Sheng) Ko</div>
-                <p class="category text-white">Lead Data Scientist <br>looking for a full-time role in NYC or
-                  Seattle.<br></p>
-                <a class="btn btn-primary" href="cv/HsuShengKo_resume.pdf" data-aos="zoom-in"
-                  data-aos-anchor="data-aos-anchor">Resume</a>
-                <a class="btn btn-primary" href=https://github.com/jko0401 data-aos="zoom-in"
-                  data-aos-anchor="data-aos-anchor">GitHub</a>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="section" id="about">
-          <div class="container">
-            <div class="card" data-aos="fade-up" data-aos-offset="10">
-              <div class="row">
-                <div class="col-lg-6 col-md-12">
-                  <div class="card-body">
-                    <div class="h4 mt-0 title">About</div>
-                    <p style="text-align: justify">I'm a Lead Data Scientist at ASML specializing in manufacturing
-                      analytics
-                      and industrial AI. I direct the factory's AI/ML strategic roadmap and build intelligent
-                      automation,
-                      ML-powered tools, and process mining dashboards to optimize operations, reduce waste, and
-                      accelerate
-                      decision-making. From predictive maintenance to process optimization, my work bridges data and
-                      strategy
-                      to drive multi-million dollar impact across engineering, operations, and finance.
-                    </p>
-                  </div>
-                </div>
-                <div class="col-lg-6 col-md-12">
-                  <div class="card-body">
-                    <div class="h4 mt-0 title">Information</div>
-                    <div class="row mt-3">
-                      <div class="col-sm-4"><strong class="text-uppercase">Email:</strong></div>
-                      <div class="col-sm-8"><a href="mailto:hk3176@columbia.edu">hk3176@columbia.edu </a></div>
-                    </div>
-                    <div class="row mt-3">
-                      <div class="col-sm-4"><strong class="text-uppercase">Phone:</strong></div>
-                      <div class="col-sm-8">+1 808-999-9601</div>
-                    </div>
-                    <div class="row mt-3">
-                      <div class="col-sm-4"><strong class="text-uppercase">Location:</strong></div>
-                      <div class="col-sm-8">Brooklyn, NY</div>
-                    </div>
-                    <div class="row mt-3">
-                      <div class="col-sm-4"><strong class="text-uppercase">LinkedIn:</strong></div>
-                      <div class="col-sm-8"><a
-                          href="https://www.linkedin.com/in/hsushengko/">https://www.linkedin.com/in/hsushengko/</a>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="section" id="experience">
-          <div class="container cc-experience">
-            <div class="h4 text-center mb-4 title">Work Experience</div>
-            <div class="card">
-              <div class="row">
-                <div class="col-md-3 bg-primary" data-aos="fade-right" data-aos-offset="50" data-aos-duration="500">
-                  <div class="card-body cc-experience-header">
-                    <p>Jan '23 - Present</p>
-                    <div class="h5">ASML</div>
-                  </div>
-                </div>
-                <div class="col-md-9" data-aos="fade-left" data-aos-offset="50" data-aos-duration="500">
-                  <div class="card-body">
-                    <div class="h5">Lead Data Scientist (Manufacturing AI/ML Program)</div>
-                    <p>• Directed AI/ML strategic roadmap development for the factory, driving a portfolio of
-                      initiatives with ~$2M in scoped annual value.<br>
-                      • Led process engineering optimization for optics manufacturing, utilizing statistical analysis to
-                      identify root causes of variance and standardize parameters. Improved throughput predictability
-                      and efficiency, realizing ~$350K in estimated annual benefits.<br>
-                      • Partnered directly with Quality, Equipment, and Production Engineering teams for yield
-                      management initiatives and productized PLC sensor data to establish ideal operating conditions and
-                      alarming thresholds, effectively preventing scraps and improving overall yield.<br>
-                      • Delivered factory-wide Overall Equipment Effectiveness (OEE) reporting and analytics, unlocking
-                      predictive maintenance and consistent tracking of machine performance metrics (MTBF, MTTE and
-                      utilization).<br>
-                      • Built process mining capabilities and launched scrap/logistics Celonis dashboards that reduced
-                      scrap cycle time by 2 weeks and freed ~$500K in working capital by eliminating inefficient
-                      inventory.<br>
-                      • Conducted frequent GEMBA walks and collaborated closely with shop floor technicians to ensure
-                      engineering solutions were accepted, implemented, and aligned with factory realities.<br>
-                      • Presented on program health and project milestones directly to global heads and senior
-                      stakeholders.<br>
-                    </p><br>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="card">
-              <div class="row">
-                <div class="col-md-3 bg-primary" data-aos="fade-right" data-aos-offset="50" data-aos-duration="500">
-                  <div class="card-body cc-experience-header">
-                    <p>July '22 - September '22</p>
-                    <div class="h5">ASML</div>
-                  </div>
-                </div>
-                <div class="col-md-9" data-aos="fade-left" data-aos-offset="50" data-aos-duration="500">
-                  <div class="card-body">
-                    <div class="h5">Production Engineering Data Analyst Intern</div>
-                    <p>• Conducted over 100 hours of time studies and established new baseline for labor hours across
-                      3 work centers to support future capacity planning and move rate targets.<br>
-                      • Identified over 20 process improvement opportunities and procedural errors, contributing to
-                      annual cycle and labor time reduction goals.<br>
-                      • Implemented new compilation process of 2148-image datasets using MatLab to assist with defect
-                      inspection and reduced total cycle time by over 50%.<br>
-                      • Assisted Production Engineers with ad-hoc data analyses to support decision making.
-                    </p><br>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="card">
-              <div class="row">
-                <div class="col-md-3 bg-primary" data-aos="fade-right" data-aos-offset="50" data-aos-duration="500">
-                  <div class="card-body cc-experience-header">
-                    <p>May '18 - April '20</p>
-                    <div class="h5">Terex Aerial Work Platforms (Genie)</div>
-                  </div>
-                </div>
-                <div class="col-md-9" data-aos="fade-left" data-aos-offset="50" data-aos-duration="500">
-                  <div class="card-body">
-                    <div class="h5">Design Engineer/Data Analyst</div>
-                    <p>Strategic Sourcing Initiative<br>
-                      • Lead engineer responsible for the validation and implementation of over 500 newly-sourced steel,
-                      hydraulic, and electrical components covering 3 major product lines, contributing to the
-                      realization upwards of $4M in cost savings.<br>
-                      • Took initiative to manage project timelines across 5 facilities as the Global Pump Validation
-                      Lead and minimized duplication of work and unnecessary allocation of resources, thereby
-                      implementing new products ahead of schedule and resulting in an additional upwards of $100K
-                      in cost savings.<br>
-                      • Supported implementation of lean business practices through production life cycle and
-                      supply chain.</p><br>
-                    <p>Data Analytics & Process Improvements<br>
-                      • Designed model to predict price of new parts using several disparate data sets across
-                      engineering
-                      and global supply chain, increasing price prediction accuracy from 70% to 94%.<br>
-                      • Created an automated machine weight data entry, cleaning, analysis, and storage pipeline based
-                      on customer feedback, ensuring quality of assembled machines and serial label information,
-                      and improving brand perception.<br>
-                      • Developed and implemented a web-based tool (Flask) that queries BOM data directly from ERP
-                      and presents differences in a user-friendly and exportable format, reducing task time by 100%.<br>
-                      • Created Python scripts to automate SQL queries, report generation, and file transfers to
-                      reduce SG&A.</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="section" id="extra">
-              <div class="container cc-experience">
-                <div class="h4 text-center mb-4 title">Extra-Curricular</div>
-                <div class="card">
-                  <div class="row">
-                    <div class="col-md-3 bg-primary" data-aos="fade-right" data-aos-offset="50" data-aos-duration="500">
-                      <div class="card-body cc-experience-header">
-                        <p>September '16 - March '18</p>
-                        <div class="h5">UWashington Formula Motorsports
-                        </div>
-                      </div>
-                    </div>
-                    <div class="col-md-9" data-aos="fade-left" data-aos-offset="50" data-aos-duration="500">
-                      <div class="card-body">
-                        <div class="h5">Drivetrain Team Lead</div>
-                        <p>
-                          • Managed a 6-member team and project timelines, with a 3rd place overall finish at
-                          national competition.<br>
-                          • Executed top-level design decisions around the electric drivetrain system such as
-                          purchasing,
-                          packaging, and manufacturing.<br>
-                          • Justified optimal gear reduction of the car based on simulation results of the
-                          competition drive course.<br>
-                          • Established sponsor relations with local businesses and received over $10K in
-                          value of services and donations.<br>
-                          • Redesigned and manufactured eCar motor mounts and gearbox mounts to
-                          improve packaging, and serviceability.</p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="section" id="education">
-              <div class="container cc-experience">
-                <div class="h4 text-center mb-4 title">Education</div>
-                <div class="card">
-                  <div class="row">
-                    <div class="col-md-3 bg-primary" data-aos="fade-right" data-aos-offset="50" data-aos-duration="500">
-                      <div class="card-body cc-experience-header">
-                        <p>September '21 - December '22</p>
-                        <div class="h5">Columbia University
-                        </div>
-                      </div>
-                    </div>
-                    <div class="col-md-9" data-aos="fade-left" data-aos-offset="50" data-aos-duration="500">
-                      <div class="card-body">
-                        <div class="h5">Master of Science - Operations Research</div>
-                        <p>
-                          Courses: <br>
-                          • Probability & Statistics <br>
-                          • Optimization <br>
-                          • Simulation <br>
-                          • Data Analytics <br>
-                          • Analytics on the Cloud <br>
-                          • Supply Chain <br>
-                          • Transportation & Logistics <br>
-                          • Machine Learning <br>
-                          • Deep Learning </p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div class="card">
-                  <div class="row">
-                    <div class="col-md-3 bg-primary" data-aos="fade-right" data-aos-offset="50" data-aos-duration="500">
-                      <div class="card-body cc-experience-header">
-                        <p>September '20 - March '21</p>
-                        <div class="h5">Seattle Central College
-                        </div>
-                      </div>
-                    </div>
-                    <div class="col-md-9" data-aos="fade-left" data-aos-offset="50" data-aos-duration="500">
-                      <div class="card-body">
-                        <div class="h5">Computer and Information Sciences</div>
-                        <p>
-                          Courses: <br>
-                          • Java Programming II <br>
-                          • Intro to Software Development <br>
-                          • Database Development <br>
-                          • SQL </p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div class="card">
-                  <div class="row">
-                    <div class="col-md-3 bg-primary" data-aos="fade-right" data-aos-offset="50" data-aos-duration="500">
-                      <div class="card-body cc-experience-header">
-                        <p>September '13 - March '18</p>
-                        <div class="h5">University of Washington, Seattle
-                        </div>
-                      </div>
-                    </div>
-                    <div class="col-md-9" data-aos="fade-left" data-aos-offset="50" data-aos-duration="500">
-                      <div class="card-body">
-                        <div class="h5">Bachelor of Science - Mechanical Engineering</div>
-                        <p>
-                          Courses: <br>
-                          • Java Programming I <br>
-                          • Scientific Computing <br>
-                          • Scientific Computing <br>
-                          • Composite Design <br>
-                          • Manufacturing Technology </p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div class="card">
-                  <div class="row">
-                    <div class="col-md-3 bg-primary" data-aos="fade-right" data-aos-offset="50" data-aos-duration="500">
-                      <div class="card-body cc-experience-header">
-                        <p>July '16 - September '16</p>
-                        <div class="h5">Shoreline Community College
-                        </div>
-                      </div>
-                    </div>
-                    <div class="col-md-9" data-aos="fade-left" data-aos-offset="50" data-aos-duration="500">
-                      <div class="card-body">
-                        <div class="h5">Advanced Manufacturing Technology</div>
-                        <p>
-                          • Minimum of 200 hours of shop experience.<br>
-                          • Familiarization of programming and operation of CNC machines.<br>
-                          • Fabricated parts such as vise stops, tap guides, parallel clamps and a personal project, a
-                          shift knob.</p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="section" id="projects">
-              <div class="container cc-experience">
-                <div class="h4 text-center mb-4 title">Projects</div>
-                <div class="card">
-                  <div class="row">
-                    <div class="col-md-3 bg-primary" data-aos="fade-right" data-aos-offset="50" data-aos-duration="500">
-                      <div class="card-body cc-experience-header">
-                        <p>October '24</p>
-                        <div class="h5">GenAI
-                        </div>
-                      </div>
-                    </div>
-                    <div class="col-md-9" data-aos="fade-left" data-aos-offset="50" data-aos-duration="500">
-                      <div class="card-body">
-                        <div class="h5">Content Creation Copilot</div>
-                        <p>
-                          • Developed an AI-driven video content creation application leveraging Google Video
-                          Intelligence and GPT-4o for video annotation, and LLMs for script and shot list generation
-                          with RAG, reducing content production time for businesses.
-                          • Designed and implemented scalable data pipelines integrating multiple tools (Google Cloud
-                          Storage, Firebase, and Qdrant) to preprocess, annotate, and store video data, ensuring
-                          high-quality, structured datasets for analysis and AI-driven insights.
-                          <br>
-                          <br>
-                          <a
-                            href="https://www.linkedin.com/posts/hsushengko_ai-rag-copilot-activity-7303582343590469632-EkxP?utm_source=share&utm_medium=member_desktop&rcm=ACoAABXKRY4BUkMpaEYj-GRGXyxCP9yBR52oBSo">LinkedIn
-                            Post</a><br>
-                          <a href="https://youtu.be/v5cmjobprG4">Demo</a><br>
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div class="card">
-                  <div class="row">
-                    <div class="col-md-3 bg-primary" data-aos="fade-right" data-aos-offset="50" data-aos-duration="500">
-                      <div class="card-body cc-experience-header">
-                        <p>July '23</p>
-                        <div class="h5">AI Automation
-                        </div>
-                      </div>
-                    </div>
-                    <div class="col-md-9" data-aos="fade-left" data-aos-offset="50" data-aos-duration="500">
-                      <div class="card-body">
-                        <div class="h5">Personal AI Meal Planner</div>
-                        <p>
-                          • Automated the extraction, structuring, and enrichment of recipe PDFs using Make, ChatGPT,
-                          and Airtable, centralizing personal recipes with structured metadata.
-                          • Enabled personalized meal recommendations and automatic grocery list generation, saving time
-                          and effort in weekly planning.
-                          <br>
-                          <br>
-                          <a
-                            href="https://www.linkedin.com/posts/hsushengko_personal-ai-meal-planner-how-i-used-no-code-activity-7215072930966179840-pWfi?utm_source=share&utm_medium=member_desktop&rcm=ACoAABXKRY4BUkMpaEYj-GRGXyxCP9yBR52oBSo">LinkedIn
-                            Post</a><br>
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div class="card">
-                  <div class="row">
-                    <div class="col-md-3 bg-primary" data-aos="fade-right" data-aos-offset="50" data-aos-duration="500">
-                      <div class="card-body cc-experience-header">
-                        <p>May '22</p>
-                        <div class="h5">Discrete Event Simulation
-                        </div>
-                      </div>
-                    </div>
-                    <div class="col-md-9" data-aos="fade-left" data-aos-offset="50" data-aos-duration="500">
-                      <div class="card-body">
-                        <div class="h5">NYPD Dispatch Simulation Model</div>
-                        <p>
-                          • Constructed a discrete event simulation model of NYPD dispatch using historical crime and
-                          response data,
-                          providing means to analyze efficiency of current system.<br>
-                          • Optimized number of vehicles needed per precinct based on response time.<br>
-                          • Proposed different working and back-up policies across precincts to further decrease
-                          response time to
-                          emergency calls by 69% without increasing number of vehicles.<br>
-                          <br>
-                          <a href="cv/IEORE4418-Presentation.pdf">Presentation</a><br>
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div class="card">
-                  <div class="row">
-                    <div class="col-md-3 bg-primary" data-aos="fade-right" data-aos-offset="50" data-aos-duration="500">
-                      <div class="card-body cc-experience-header">
-                        <p>December '21</p>
-                        <div class="h5">NFT Analysis
-                        </div>
-                      </div>
-                    </div>
-                    <div class="col-md-9" data-aos="fade-left" data-aos-offset="50" data-aos-duration="500">
-                      <div class="card-body">
-                        <div class="h5">Cryptopunks Historical Sales Analysis and Price Prediction</div>
-                        <p>
-                          • Data-mined NFT collection (Cryptopunks) attributes, transaction, and market data from
-                          disparate data sources.<br>
-                          • Utilized KNN to group similar tokens together, thereby determining the inherent price and
-                          rarity of clusters.<br>
-                          • Constructed a logistic regression model to predict whether specific clusters will increase
-                          in price in the future.<br>
-                          <br>
-                          <a href="cv/IEORE4418-Presentation.pdf">Presentation</a><br>
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div class="card">
-                  <div class="row">
-                    <div class="col-md-3 bg-primary" data-aos="fade-right" data-aos-offset="50" data-aos-duration="500">
-                      <div class="card-body cc-experience-header">
-                        <p>March '21</p>
-                        <div class="h5">Data Exploration Dashboard
-                        </div>
-                      </div>
-                    </div>
-                    <div class="col-md-9" data-aos="fade-left" data-aos-offset="50" data-aos-duration="500">
-                      <div class="card-body">
-                        <div class="h5">Exploration of Electronic Bass Music Genres through Spotify and YouTube Data
-                        </div>
-                        <p>
-                          • Tracks related to the genres of Trap and Dubstep were gathered by scraping five popular
-                          music-discovering channels on YouTube.<br>
-                          • Audio features data was tied to those that could be found in Spotify’s library.<br>
-                          • Constructed and hosted an interactive dashboard through Dash Plotly with a Postgresql
-                          backend.<br>
-                          <br>
-                          <a href="https://trap-dash.herokuapp.com/">Link to Hosted Dashboard</a><br>
-                          <a href="https://github.com/jko0401/IT299-project">Github Repository</a>
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div class="card">
-                  <div class="row">
-                    <div class="col-md-3 bg-primary" data-aos="fade-right" data-aos-offset="50" data-aos-duration="500">
-                      <div class="card-body cc-experience-header">
-                        <p>May '20</p>
-                        <div class="h5">Subreddit Data Analysis
-                        </div>
-                      </div>
-                    </div>
-                    <div class="col-md-9" data-aos="fade-left" data-aos-offset="50" data-aos-duration="500">
-                      <div class="card-body">
-                        <div class="h5">Most Popular Artists of the Trap Music Subreddit From 2012 to 2020</div>
-                        <p>
-                          • Scraped posts submitted to the r/Trap subreddit, an online community where users
-                          share Trap music, and discuss the genre.<br>
-                          • Cleaned and organized music-related posts by artist and track names, thereby determining
-                          the most popular artists by the number of votes users gave to each artist.<br>
-                          • Created an animated bar chart, visualizing the total number of votes each artist gained
-                          over an 8 year period.<br>
-                          <br>
-                          <a href="https://github.com/jko0401/rtrap-analysis">Github Repository</a><br>
-                          <a
-                            href="https://www.reddit.com/r/trap/comments/gmdgea/top_15_total_upvotes_given_to_artists_on_rtrap/">Reddit
-                            Post</a>
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div class="card">
-                  <div class="row">
-                    <div class="col-md-3 bg-primary" data-aos="fade-right" data-aos-offset="50" data-aos-duration="500">
-                      <div class="card-body cc-experience-header">
-                        <p>December '17 - March '18</p>
-                        <div class="h5">Mechanical Engineering Capstone
-                        </div>
-                      </div>
-                    </div>
-                    <div class="col-md-9" data-aos="fade-left" data-aos-offset="50" data-aos-duration="500">
-                      <div class="card-body">
-                        <div class="h5">FSAE Composite Battery Box</div>
-                        <p>
-                          • Wrote a MatLab script that utilizes Classical Laminate Theory to predict laminate and
-                          sandwich panel deflection under 3-point bend loading to within 10% of testing results<br>
-                          • Conducted tests to prove structural equivalency of the box while decreasing overall weight
-                          by 13% from previous aluminium design<br>
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <!-- <div class="section" id="skill">
-          <div class="container">
-            <div class="h4 text-center mb-4 title">Professional Skills</div>
-            <div class="card" data-aos="fade-up" data-aos-anchor-placement="top-bottom">
-              <div class="card-body">
-                <div class="row">
-                  <div class="col-md-6">
-                    <div class="progress-container progress-primary"><span class="progress-badge">Python</span>
-                      <div class="progress">
-                        <div class="progress-bar progress-bar-primary" data-aos="progress-full" data-aos-offset="10"
-                          data-aos-duration="1000" role="progressbar" aria-valuenow="60" aria-valuemin="0"
-                          aria-valuemax="100" style="width: 100%;"></div><span class="progress-value">7 Years</span>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="col-md-6">
-                    <div class="progress-container progress-primary"><span class="progress-badge">SQL</span>
-                      <div class="progress">
-                        <div class="progress-bar progress-bar-primary" data-aos="progress-full" data-aos-offset="10"
-                          data-aos-duration="1000" role="progressbar" aria-valuenow="60" aria-valuemin="0"
-                          aria-valuemax="100" style="width: 100%;"></div><span class="progress-value">7 Years</span>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="col-md-6">
-                    <div class="progress-container progress-primary"><span class="progress-badge">Mechanical
-                        Engineering</span>
-                      <div class="progress">
-                        <div class="progress-bar progress-bar-primary" data-aos="progress-full" data-aos-offset="10"
-                          data-aos-duration="1000" role="progressbar" aria-valuenow="60" aria-valuemin="0"
-                          aria-valuemax="100" style="width: 80%;"></div><span class="progress-value">4 Years</span>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="col-md-6">
-                    <div class="progress-container progress-primary"><span class="progress-badge">Finite Element Analysis</span>
-                      <div class="progress">
-                        <div class="progress-bar progress-bar-primary" data-aos="progress-full" data-aos-offset="10"
-                          data-aos-duration="1000" role="progressbar" aria-valuenow="60" aria-valuemin="0"
-                          aria-valuemax="100" style="width: 80%;"></div><span class="progress-value">4 Years</span>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="col-md-6">
-                    <div class="progress-container progress-primary"><span class="progress-badge">Solidworks</span>
-                      <div class="progress">
-                        <div class="progress-bar progress-bar-primary" data-aos="progress-full" data-aos-offset="10"
-                          data-aos-duration="1000" role="progressbar" aria-valuenow="60" aria-valuemin="0"
-                          aria-valuemax="100" style="width: 80%;"></div><span class="progress-value">4 Years</span>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="col-md-6">
-                    <div class="progress-container progress-primary"><span class="progress-badge">HTML/CSS/Java</span>
-                      <div class="progress">
-                        <div class="progress-bar progress-bar-primary" data-aos="progress-full" data-aos-offset="10"
-                          data-aos-duration="1000" role="progressbar" aria-valuenow="60" aria-valuemin="0"
-                          aria-valuemax="100" style="width: 80%;"></div><span class="progress-value">5 Years</span>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="col-md-6">
-                    <div class="progress-container progress-primary"><span class="progress-badge">Process Mining</span>
-                      <div class="progress">
-                        <div class="progress-bar progress-bar-primary" data-aos="progress-full" data-aos-offset="10"
-                          data-aos-duration="1000" role="progressbar" aria-valuenow="60" aria-valuemin="0"
-                          aria-valuemax="100" style="width: 50%;"></div><span class="progress-value">3 Years</span>
-                      </div>
-                    </div>
-                  </div>
-                  <!-- <div class="col-md-6">
-                    <div class="progress-container progress-primary"><span class="progress-badge">CNC Machining</span>
-                      <div class="progress">
-                        <div class="progress-bar progress-bar-primary" data-aos="progress-full" data-aos-offset="10"
-                          data-aos-duration="1000" role="progressbar" aria-valuenow="60" aria-valuemin="0"
-                          aria-valuemax="100" style="width: 50%;"></div><span class="progress-value">2 Years</span>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="col-md-6">
-                    <div class="progress-container progress-primary"><span class="progress-badge">Engineer In Training</span>
-                      <div class="progress">
-                        <div class="progress-bar progress-bar-primary" data-aos="progress-full" data-aos-offset="10"
-                          data-aos-duration="1000" role="progressbar" aria-valuenow="60" aria-valuemin="0"
-                          aria-valuemax="100" style="width: 50%;"></div><span class="progress-value">2 Years</span>
-                      </div>
-                    </div>
-                  </div> -->
-            <!--</div>
-              </div>
-            </div>
-          </div>
-        </div> -->
-            <div class="section" id="portfolio">
-              <div class="container">
-                <div class="row">
-                  <div class="col-md-6 ml-auto mr-auto">
-                    <div class="h4 text-center mb-4 title">Portfolio</div>
-                    <div class="nav-align-center">
-                      <ul class="nav nav-pills nav-pills-primary" role="tablist">
-                        <li class="nav-item"><a class="nav-link" data-toggle="tab" href="#3dcad" role="tablist"><i
-                              class="fa fa-wrench" aria-hidden="true"></i></a></li>
-                        <li class="nav-item"><a class="nav-link active" data-toggle="tab" href="#tools"
-                            role="tablist"><i class="fa fa-database" aria-hidden="true"></i></a></li>
-                      </ul>
-                    </div>
-                  </div>
-                </div>
-                <div class="tab-content gallery mt-5">
-                  <div class="tab-pane" id="3dcad" role="tabpanel">
-                    <div class="ml-auto mr-auto">
-                      <h3 style="text-align: center">
-                        Mechanical Design
-                      </h3>
-                      <div class="row">
-                        <div class="col-md-6">
-                          <div class="cc-porfolio-image img-raised" data-aos="fade-up"
-                            data-aos-anchor-placement="top-bottom">
-                            <figure>
-                              <img src="images/spindle-test-fixture.PNG"><br>
-                              <div class="padme">
-                                Cylinder-actuated test fixture designed to apply reverse loading on
-                                spindles of steer yokes to compare the fatigue lives of pre-heated and
-                                not pre-heated weld joints.
-                              </div>
-                            </figure>
-                          </div>
-                          <div class="cc-porfolio-image img-raised" data-aos="fade-up"
-                            data-aos-anchor-placement="top-bottom">
-                            <figure>
-                              <img src="images/spindle-test-dye.jpg"><br>
-                              <div class="padme">
-                                Dye penetrant applied on weld joint between spindle and steer yoke to
-                                aid crack propagation measurements.
-                              </div>
-                            </figure>
-                          </div>
-                          <div class="cc-porfolio-image img-raised" data-aos="fade-up"
-                            data-aos-anchor-placement="top-bottom">
-                            <figure>
-                              <img src="images/genie-kingpin.PNG"><br>
-                              <div class="padme">
-                                King pin retention method designed to replace previous banjo bolt design
-                                and prevent field failures due to poor installation quality.
-                              </div>
-                            </figure>
-                          </div>
-                          <div class="cc-porfolio-image img-raised" data-aos="fade-up"
-                            data-aos-anchor-placement="top-bottom">
-                            <figure>
-                              <img src="images/t29-assy.PNG"><br>
-                              <div class="padme">
-                                UWFSAE T29 Drivetrain Assembly.<br>
-                                Improvements from T28:<br>
-                                • In-line motor and gearbox mounting with increased overall stiffness, ensuring
-                                concentricity
-                                of power transfer components.<br>
-                                • New mounting design also allowed for ease of installation and service. Previous design
-                                had poor chassis jigging and also required heavy motors to be removed if gearboxes
-                                needed
-                                to be serviced.<br>
-                                • Outboard gearboxes not only allowed for better serviceability but also for a smaller
-                                and
-                                lighter chassis and more aggressive undertray.<br>
-                                • Long lead time out-of-house processes was required for half-shafts but delays were
-                                minimized by
-                                avoiding major redesigns.<br>
-                                • Validation of CV boot material was done through tensile tests. Correct selection of
-                                material resulted in better lubricant retention during drives.
-                              </div>
-                            </figure>
-                          </div>
-                          <div class="cc-porfolio-image img-raised" data-aos="fade-up"
-                            data-aos-anchor-placement="top-bottom">
-                            <figure>
-                              <img src="images/t28-assy.PNG"><br>
-                              <div class="padme">
-                                UWFSAE T28 Drivetrain Assembly.
-                              </div>
-                            </figure>
-                          </div>
-                          <div class="cc-porfolio-image img-raised" data-aos="fade-up"
-                            data-aos-anchor-placement="top-bottom">
-                            <figure>
-                              <video width="100%" poster="images/3dprint-thumbnail.PNG" controls>
-                                <source src="https://www.dropbox.com/s/v5s2xrqdabw9vyp/20190611_211834_1.mp4?raw=1"
-                                  type="video/mp4">
-                              </video><br>
-                              <div class="padme">
-                                Self-designed 3D-printed wearables with programmed "fire effect" LEDs and rechargeable
-                                LiPos.
-                              </div>
-                            </figure>
-                          </div>
-                        </div>
-                        <div class="col-md-6">
-                          <div class="cc-porfolio-image img-raised" data-aos="fade-up"
-                            data-aos-anchor-placement="top-bottom">
-                            <figure>
-                              <img src="images/t28-motorgbox.PNG"><br>
-                              <div class="padme">
-                                UWFSAE T28 Motor and Gearbox Mounting Assembly.
-                              </div>
-                            </figure>
-                          </div>
-                          <div class="cc-porfolio-image img-raised" data-aos="fade-up"
-                            data-aos-anchor-placement="top-bottom">
-                            <figure>
-                              <img src="images/t28-motorgbox-analysis.PNG"><br>
-                              <div class="padme">
-                                FEA for motor and gearbox mounting.
-                              </div>
-                            </figure>
-                          </div>
-                          <div class="cc-porfolio-image img-raised" data-aos="fade-up"
-                            data-aos-anchor-placement="top-bottom">
-                            <figure>
-                              <img src="images/t28-gbox-cnc.PNG"><br>
-                              <div class="padme">
-                                Multi-setup gearbox mounting plate machined on a Haas CNC.
-                              </div>
-                            </figure>
-                          </div>
-                          <div class="cc-porfolio-image img-raised" data-aos="fade-up"
-                            data-aos-anchor-placement="top-bottom">
-                            <figure>
-                              <img src="images/capstone-testing.PNG"><br>
-                              <div class="padme">
-                                Instron shear testing aimed to determine the optimal number and type of
-                                lap joint for the composite battery box Capstone project.
-                              </div>
-                            </figure>
-                          </div>
-                          <div class="cc-porfolio-image img-raised" data-aos="fade-up"
-                            data-aos-anchor-placement="top-bottom">
-                            <figure>
-                              <img src="images/capstone-model.PNG"><br>
-                              <div class="padme">
-                                FSAE composite battery box for the Capstone project. Extensive testing was done to
-                                select
-                                the 3 different laminate designs consisted of carbon fiber plain weaves, foam core, and
-                                Kevlar sheets used to contruct this box. The final design was proved structurally
-                                equivalent based on rules and calculations laid out by FSAE.
-                              </div>
-                            </figure>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="tab-pane active" id="tools" role="tabpanel">
-                    <div class="ml-auto mr-auto">
-                      <h3 style="text-align: center">
-                        Programming/Data
-                      </h3>
-                      <div class="row">
-                        <div class="col-md-6">
-                          <div class="cc-porfolio-image img-raised" data-aos="fade-up"
-                            data-aos-anchor-placement="top-bottom">
-                            <figure>
-                              <div class="flourish-embed flourish-bar-chart-race" data-src="visualisation/2415828"
-                                data-url="https://flo.uri.sh/visualisation/2415828/embed">
-                                <script src="https://public.flourish.studio/resources/embed.js"></script>
-                                <div class="padme">
-                                  Who are most popular artists of the r/Trap subreddit in terms of upvotes and how did
-                                  it change over the years?
-                                  Animation created with Flourish Studio after uploading scraped and cleaned data from
-                                  Reddit.<br>
-                                  <a
-                                    href="https://www.reddit.com/r/trap/comments/gmdgea/top_15_total_upvotes_given_to_artists_on_rtrap/">Link
-                                    to Reddit Post</a>
-                                </div>
-                              </div>
-                            </figure>
-                          </div>
-                          <div class="cc-porfolio-image img-raised" data-aos="fade-up"
-                            data-aos-anchor-placement="top-bottom">
-                            <figure>
-                              <img src="images/bom-tool.PNG"><br>
-                              <div class="padme">
-                                Company BOM comparison tool that queries directly from the company ERP system
-                                and allows users to export results in Excel format.
-                              </div>
-                            </figure>
-                          </div>
-                          <div class="cc-porfolio-image img-raised" data-aos="fade-up"
-                            data-aos-anchor-placement="top-bottom">
-                            <figure>
-                              <img src="images/genie-unitandon.PNG"><br>
-                              <div class="padme">
-                                End-of-line machine weight data entry tool. The tool notifies production team
-                                members whether the weight is within engineering-specified tolerance by comparing with
-                                its internal database of over 3,000 rows of data gathered by myself throughout the
-                                project.
-                              </div>
-                            </figure>
-                          </div>
-                        </div>
-                        <div class="col-md-6">
-                          <div class="cc-porfolio-image img-raised" data-aos="fade-up"
-                            data-aos-anchor-placement="top-bottom">
-                            <figure>
-                              <img src="images/capstone-clt.PNG"><br>
-                              <div class="padme">
-                                Graph demonstrating the accuracy of the Matlab script I wrote that predicts
-                                the performance of a composite laminate under 3-point bending and its physical test
-                                result.
-                              </div>
-                            </figure>
-                          </div>
-                          <div class="cc-porfolio-image img-raised" data-aos="fade-up"
-                            data-aos-anchor-placement="top-bottom">
-                            <figure>
-                              <img src="images/trap-dash.PNG"><br>
-                              <div class="padme">
-                                Snapshot of the hosted music genre exploration dashboard, showcasing the presentation of
-                                data
-                                from disparate sources and its filtering flexibility.
-                                <a href="https://trap-dash.herokuapp.com/">Link to Hosted Dashboard</a>
-                              </div>
-                            </figure>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+
+  <!-- Main Architectural Grid Shell (Unified 1px gap + rounded Nominal-style tiles) -->
+  <div class="grid-shell page-frame">
+
+    <!-- Top Hero Row aligned directly to the left rail column -->
+    <section class="hero-band" aria-labelledby="hero-heading">
+      <div class="tile hero-cell hero-cell-id">
+        <h1 id="hero-heading">Johnson Ko</h1>
+        <p class="hero-role">Lead Data Scientist &mdash; Manufacturing AI/ML Product Owner at ASML</p>
       </div>
 
-      <footer class="footer">
-        <div class="col-md-12" style="background-color: #193366; color: white; text-align: center">
-          <br>
-          <h3>Thank you for your consideration.</h3><br>
+      <div class="hero-right">
+        <div class="tile hero-cell hero-cell-bio">
+          <p class="hero-bio">
+            I lead manufacturing AI and machine learning delivery at ASML, combining a mechanical engineering foundation
+            with graduate training in operations research. My work spans factory sensor infrastructure, generative AI
+            tooling, time-series anomaly detection, and process mining to turn physical and enterprise data into
+            production systems.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-secondary" href="cv/HsuShengKo_resume.pdf" target="_blank" rel="noopener noreferrer">
+              Resume
+            </a>
+            <a class="btn btn-secondary" href="https://www.linkedin.com/in/hsushengko/" target="_blank"
+              rel="noopener noreferrer">LinkedIn</a>
+            <a class="btn btn-secondary" href="https://github.com/jko0401" target="_blank"
+              rel="noopener noreferrer">GitHub</a>
+            <!-- TODO: replace href with your visuals portfolio URL -->
+            <a class="btn btn-accent-blue" href="#visuals" target="_blank" rel="noopener noreferrer">
+              Visuals
+            </a>
+          </div>
         </div>
-      </footer>
 
-      <script src="js/core/jquery.3.2.1.min.js"></script>
-      <script src="js/core/popper.min.js"></script>
-      <script src="js/core/bootstrap.min.js"></script>
-      <script src="js/now-ui-kit.js?v=1.1.0"></script>
-      <script src="js/aos.js"></script>
-      <script src="scripts/main.js"></script>
+        <div class="tile hero-cell hero-cell-portrait">
+          <img src="images/profile.png" alt="Portrait of Johnson Ko" width="380" height="440">
+        </div>
+      </div>
+    </section>
+
+    <!-- 2-Region Workspace: Sticky Left Progress Rail + Right Content Track -->
+    <div class="workspace-grid">
+      <aside class="tile progress-rail" aria-label="Section navigation">
+        <div class="progress-rail-sticky">
+          <nav class="rail-nav" aria-label="Page sections">
+            <span class="rail-indicator" id="rail-indicator" aria-hidden="true"></span>
+            <a class="rail-link is-active" href="#experience" data-rail-link="experience">Experience</a>
+            <a class="rail-link" href="#projects" data-rail-link="projects">Selected projects</a>
+            <a class="rail-link" href="#gallery" data-rail-link="gallery">Engineering &amp; data archive</a>
+            <a class="rail-link" href="#education" data-rail-link="education">Education</a>
+            <a class="rail-link" href="#specs" data-rail-link="specs">Technical specifications</a>
+          </nav>
+        </div>
+      </aside>
+
+      <main class="content-track">
+        <!-- Experience -->
+        <section class="tile track-section" id="experience" data-track-section="experience"
+          aria-labelledby="experience-heading">
+          <div class="section-head">
+            <h2 id="experience-heading" class="section-title">Experience</h2>
+            <p class="section-lead">Production AI/ML leadership, sensor data infrastructure, and global mechanical
+              engineering delivery.</p>
+          </div>
+
+          <div class="experience-stack">
+            <article class="exp-block">
+              <div class="exp-header">
+                <div>
+                  <h3 class="exp-role">Lead Data Scientist (Manufacturing AI/ML Product Owner)</h3>
+                  <p class="exp-org">ASML &middot; Wilton, CT</p>
+                </div>
+                <span class="data-date">Jan 2023 &ndash; Present</span>
+              </div>
+              <ul class="bullet-list">
+                <li>Directed the manufacturing AI/ML technical roadmap and delivery schedule for a <span
+                    class="data-num">~$5M</span> portfolio of initiatives, aligning scope, cross-team dependencies, and
+                  launch milestones across Engineering, Operations, and IT.</li>
+                <li>Led end-to-end technical delivery of a time-series anomaly detection system from analysis prototype
+                  to production alerting; mentored junior contributors and validated detection against actual factory
+                  incidents, preventing <span class="data-num">~$300K</span> in rework and scrap.</li>
+                <li>Delivered the factory's first production GenAI training document generation application, architecting
+                  pipelines to synthesize unstructured work instructions and realizing <span
+                    class="data-num">~$1.8M</span> in estimated engineering labor savings.</li>
+                <li>Served as technical SME for factory IoT sensor infrastructure (PLC to Azure); established cross-team
+                  RACI governance and pipeline segment SLAs, reducing equipment onboarding time from <span
+                    class="data-num">4 weeks to 3 days</span> while implementing automated health monitoring.</li>
+                <li>Led two data engineers and partnered with software developers to deliver production ML systems; ran
+                  UAT and scoped features into tiered releases to meet hard launch dates, while collaborating with
+                  architects to resolve pipeline stability and latency bottlenecks.</li>
+                <li>Productized process mining capabilities using Celonis and SAP enterprise data; mapped complex
+                  business processes to identify bottlenecks, reducing scrap cycle time by <span
+                    class="data-num">2 weeks</span> and freeing <span class="data-num">~$500K</span> in working capital.
+                </li>
+              </ul>
+            </article>
+
+            <article class="exp-block">
+              <div class="exp-header">
+                <div>
+                  <h3 class="exp-role">Design Engineer</h3>
+                  <p class="exp-org">Terex Aerial Work Platforms (Genie) &middot; Redmond, WA</p>
+                </div>
+                <span class="data-date">May 2018 &ndash; Apr 2020</span>
+              </div>
+              <ul class="bullet-list">
+                <li>Directed cross-site component validation program across <span class="data-num">5</span> global
+                  manufacturing facilities; unified scheduling, eliminated duplicated test work, and delivered
+                  implementation ahead of schedule with <span class="data-num">~$100K</span> in additional cost savings.
+                </li>
+                <li>Built and deployed a production end-of-line quality check tool ensuring final machine configuration
+                  and weight data is accurate.</li>
+                <li>Constructed a steel component pricing Random Forest model boosting price prediction accuracy from
+                  <span class="data-num">70% to 94%</span>.
+                </li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <!-- Selected Projects (Nominal rounded bento tiles) -->
+        <section class="track-group" id="projects" data-track-section="projects" aria-labelledby="projects-heading">
+          <div class="tile section-head">
+            <h2 id="projects-heading" class="section-title">Selected projects</h2>
+            <p class="section-lead">Applied generative AI, operations research simulation, and composite mechanical
+              systems.</p>
+          </div>
+
+          <div class="bento-grid">
+            <article class="tile bento-cell">
+              <div class="bento-meta">
+                <span>Personal Project &middot; Applied GenAI</span>
+                <span class="data-date">Mar 2025</span>
+              </div>
+              <h3 class="bento-title">GenAI Script Writer &amp; Video Editor</h3>
+              <p class="bento-copy">
+                Built an AI content creation application leveraging GPT-4o vision for video annotation, LLMs for script
+                and shot-list generation, and RAG retrieval over scalable Google Cloud Storage, Firebase, and Qdrant
+                vector pipelines.
+              </p>
+              <div class="inline-links">
+                <a href="https://youtu.be/v5cmjobprG4" target="_blank" rel="noopener noreferrer">Watch demo &nearr;</a>
+                <a href="https://www.linkedin.com/posts/hsushengko_ai-rag-copilot-activity-7303582343590469632-EkxP"
+                  target="_blank" rel="noopener noreferrer">LinkedIn post &nearr;</a>
+              </div>
+            </article>
+
+            <article class="tile bento-cell">
+              <div class="bento-meta">
+                <span>Columbia University &middot; Operations Research</span>
+                <span class="data-date">May 2022</span>
+              </div>
+              <h3 class="bento-title">NYPD Dispatch Simulation Model</h3>
+              <p class="bento-copy">
+                Constructed a discrete event simulation of NYPD emergency dispatch using historical crime and response
+                data; proposed cross-precinct working and back-up policies reducing response time by <span
+                  class="data-num">69%</span> without adding vehicles.
+              </p>
+              <div class="inline-links">
+                <a href="cv/IEORE4418-Presentation.pdf" target="_blank" rel="noopener noreferrer">Presentation PDF
+                  &nearr;</a>
+              </div>
+            </article>
+
+            <article class="tile bento-cell bento-cell-wide">
+              <div class="bento-meta">
+                <span>University of Washington &middot; Mechanical Capstone</span>
+                <span class="data-date">Mar 2018</span>
+              </div>
+              <h3 class="bento-title">FSAE Composite Battery Box</h3>
+              <p class="bento-copy">
+                Authored a Classical Laminate Theory MATLAB model predicting carbon-fiber and foam-core sandwich panel
+                3-point bend deflection within <span class="data-num">10%</span> of physical Instron test data,
+                validating structural equivalency while cutting weight by <span class="data-num">13%</span> versus
+                aluminum.
+              </p>
+              <div class="inline-links">
+                <a href="#gallery" data-switch-gallery="mechanical">Inspect hardware &amp; test photos &darr;</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Engineering & Data Archive (Nominal rounded bento tiles) -->
+        <section class="track-group" id="gallery" data-track-section="gallery" aria-labelledby="gallery-heading">
+          <div class="tile section-head section-head-split">
+            <div>
+              <h2 id="gallery-heading" class="section-title">Engineering &amp; data archive</h2>
+              <p class="section-lead">Production shop-floor software, CAD assemblies, FEA, and physical testing. Select
+                any panel to inspect full resolution.</p>
+            </div>
+
+            <div class="mode-switch" role="tablist" aria-label="Archive discipline selector">
+              <button class="mode-btn is-active" type="button" role="tab" id="tab-data" aria-selected="true"
+                aria-controls="panel-data" data-gallery-tab="data">
+                Data &amp; tools
+              </button>
+              <button class="mode-btn" type="button" role="tab" id="tab-mechanical" aria-selected="false"
+                aria-controls="panel-mechanical" data-gallery-tab="mechanical">
+                Mechanical
+              </button>
+            </div>
+          </div>
+
+          <!-- Data & Tools Grid -->
+          <div class="bento-grid" id="panel-data" role="tabpanel" aria-labelledby="tab-data">
+            <figure class="tile bento-cell artifact-cell">
+              <button class="artifact-trigger" type="button" data-lightbox-src="images/genie-unitandon.PNG"
+                data-lightbox-title="End-of-Line Weight &amp; Configuration Check Tool"
+                data-lightbox-caption="Production shop-floor tool deployed at Terex (Genie) comparing scanned unit weight against an internal engineering database of 3,000+ rows to flag tolerance deviations before shipping.">
+                <figcaption class="artifact-top">
+                  <span class="artifact-title">End-of-line weight &amp; quality check tool</span>
+                  <span class="artifact-desc">Validates scanned machine weight against a 3,000+ row engineering
+                    tolerance database before shipment.</span>
+                </figcaption>
+                <div class="artifact-stage artifact-stage-padded">
+                  <img src="images/genie-unitandon.PNG" alt="Genie end-of-line machine weight validation web interface"
+                    loading="lazy">
+                </div>
+              </button>
+            </figure>
+
+            <figure class="tile bento-cell artifact-cell">
+              <button class="artifact-trigger" type="button" data-lightbox-src="images/bom-tool.PNG"
+                data-lightbox-title="ERP BOM Comparison Tool"
+                data-lightbox-caption="Flask web application querying Bill of Materials structures directly from the company ERP system, highlighting part deltas and quantity changes with Excel export.">
+                <figcaption class="artifact-top">
+                  <span class="artifact-title">ERP bill of materials comparison tool</span>
+                  <span class="artifact-desc">Flask tool querying live ERP BOM hierarchies to diff unique parts and
+                    quantity deltas with Excel export.</span>
+                </figcaption>
+                <div class="artifact-stage artifact-stage-padded">
+                  <img src="images/bom-tool.PNG" alt="Genie ERP Bill of Materials comparison tool interface"
+                    loading="lazy">
+                </div>
+              </button>
+            </figure>
+
+            <figure class="tile bento-cell artifact-cell">
+              <button class="artifact-trigger" type="button" data-lightbox-src="images/capstone-clt.PNG"
+                data-lightbox-title="Classical Laminate Theory vs. Physical Bend Test"
+                data-lightbox-caption="MATLAB simulation curve compared directly against Instron 3-point bending load-extension test data, achieving under 10% prediction error for composite laminate stiffness.">
+                <figcaption class="artifact-top">
+                  <span class="artifact-title">Laminate deflection model vs. physical test</span>
+                  <span class="artifact-desc">MATLAB Classical Laminate Theory predictions validated within 10% of
+                    3-point bending measurements.</span>
+                </figcaption>
+                <div class="artifact-stage artifact-stage-padded">
+                  <img src="images/capstone-clt.PNG"
+                    alt="Plot comparing theoretical MATLAB laminate deflection versus actual physical test curve"
+                    loading="lazy">
+                </div>
+              </button>
+            </figure>
+
+            <figure class="tile bento-cell artifact-cell">
+              <button class="artifact-trigger" type="button" data-lightbox-src="images/trap-dash.PNG"
+                data-lightbox-title="Electronic Music Audio Feature Explorer"
+                data-lightbox-caption="Interactive Dash Plotly dashboard backed by PostgreSQL combining scraped YouTube release data with Spotify audio features for cross-genre statistical exploration.">
+                <figcaption class="artifact-top">
+                  <span class="artifact-title">Spotify &amp; YouTube genre analytics dashboard</span>
+                  <span class="artifact-desc">Dash Plotly and PostgreSQL application pairing scraped channel releases
+                    with Spotify audio features.</span>
+                </figcaption>
+                <div class="artifact-stage">
+                  <img src="images/trap-dash.PNG"
+                    alt="Interactive Dash Plotly dashboard exploring Spotify and YouTube audio feature distributions"
+                    loading="lazy">
+                </div>
+              </button>
+            </figure>
+          </div>
+
+          <!-- Mechanical Engineering Grid -->
+          <div class="bento-grid is-hidden" id="panel-mechanical" role="tabpanel" aria-labelledby="tab-mechanical"
+            hidden>
+            <figure class="tile bento-cell artifact-cell">
+              <button class="artifact-trigger" type="button" data-lightbox-src="images/t29-assy.PNG"
+                data-lightbox-title="UWFSAE T29 Electric Drivetrain Assembly"
+                data-lightbox-caption="Dual EMRAX 188 electric motor and outboard planetary gearbox architecture designed for higher mounting stiffness, concentricity, lighter chassis packaging, and independent gearbox serviceability.">
+                <figcaption class="artifact-top">
+                  <span class="artifact-title">UWFSAE T29 electric drivetrain assembly</span>
+                  <span class="artifact-desc">Dual EMRAX 188 motors with outboard planetary gearboxes improving
+                    stiffness, packaging, and serviceability.</span>
+                </figcaption>
+                <div class="artifact-stage artifact-stage-padded">
+                  <img src="images/t29-assy.PNG"
+                    alt="CAD rendering of UWFSAE T29 electric drivetrain with EMRAX 188 motors and outboard planetary gearboxes"
+                    loading="lazy">
+                </div>
+              </button>
+            </figure>
+
+            <figure class="tile bento-cell artifact-cell">
+              <button class="artifact-trigger" type="button" data-lightbox-src="images/t28-gbox-cnc.PNG"
+                data-lightbox-title="CNC-Machined Gearbox Mounting Plate"
+                data-lightbox-caption="Multi-setup pocketed aluminum gearbox mounting plate programmed and machined on a Haas CNC mill for the University of Washington Formula SAE electric vehicle.">
+                <figcaption class="artifact-top">
+                  <span class="artifact-title">Haas CNC gearbox mounting plate</span>
+                  <span class="artifact-desc">Multi-setup milled aluminum structural plate fabricated for the UWFSAE
+                    electric drivetrain.</span>
+                </figcaption>
+                <div class="artifact-stage">
+                  <img src="images/t28-gbox-cnc.PNG"
+                    alt="Close-up photograph of CNC-machined aluminum gearbox mounting plate" loading="lazy">
+                </div>
+              </button>
+            </figure>
+
+            <figure class="tile bento-cell artifact-cell">
+              <button class="artifact-trigger" type="button" data-lightbox-src="images/t28-motorgbox-analysis.PNG"
+                data-lightbox-title="Drivetrain Mount Structural FEA"
+                data-lightbox-caption="ANSYS equivalent von-Mises stress analysis under combined 2.5G cornering, 3G bump, and full dual-motor torque loading to validate safety factors while minimizing mass.">
+                <figcaption class="artifact-top">
+                  <span class="artifact-title">Motor &amp; gearbox mount structural FEA</span>
+                  <span class="artifact-desc">Combined 2.5G cornering, 3G bump, and peak torque von-Mises stress
+                    validation in ANSYS.</span>
+                </figcaption>
+                <div class="artifact-stage">
+                  <img src="images/t28-motorgbox-analysis.PNG"
+                    alt="ANSYS finite element stress analysis of motor and gearbox mounting brackets" loading="lazy">
+                </div>
+              </button>
+            </figure>
+
+            <figure class="tile bento-cell artifact-cell">
+              <button class="artifact-trigger" type="button" data-lightbox-src="images/spindle-test-fixture.PNG"
+                data-lightbox-title="Steer Yoke Spindle Fatigue Test Fixture"
+                data-lightbox-caption="Cylinder-actuated reverse-loading test fixture engineered at Terex (Genie) to compare fatigue life of pre-heated versus non-pre-heated spindle weld joints.">
+                <figcaption class="artifact-top">
+                  <span class="artifact-title">Steer yoke fatigue test fixture</span>
+                  <span class="artifact-desc">Cylinder-actuated reverse-loading rig designed to benchmark fatigue life
+                    across weld pre-heat processes.</span>
+                </figcaption>
+                <div class="artifact-stage artifact-stage-padded">
+                  <img src="images/spindle-test-fixture.PNG"
+                    alt="CAD assembly of hydraulic cylinder-actuated fatigue test fixture for steer yoke spindles"
+                    loading="lazy">
+                </div>
+              </button>
+            </figure>
+
+            <figure class="tile bento-cell artifact-cell">
+              <button class="artifact-trigger" type="button" data-lightbox-src="images/genie-kingpin.PNG"
+                data-lightbox-title="King Pin Retention Redesign"
+                data-lightbox-caption="Redesigned mechanical retention assembly at Terex (Genie) replacing a legacy banjo bolt configuration to eliminate installation-driven field failures.">
+                <figcaption class="artifact-top">
+                  <span class="artifact-title">King pin retention mechanism</span>
+                  <span class="artifact-desc">Robust retention plate replacing a banjo bolt design to eliminate field
+                    failures from installation variance.</span>
+                </figcaption>
+                <div class="artifact-stage artifact-stage-padded">
+                  <img src="images/genie-kingpin.PNG"
+                    alt="CAD section view of redesigned king pin retention plate on axle and yoke assembly"
+                    loading="lazy">
+                </div>
+              </button>
+            </figure>
+
+            <figure class="tile bento-cell artifact-cell">
+              <button class="artifact-trigger" type="button" data-lightbox-src="images/capstone-model.PNG"
+                data-lightbox-title="FSAE Composite Battery Enclosure CAD"
+                data-lightbox-caption="Carbon-fiber plain weave, foam core, and Kevlar composite battery box enclosure reducing structural weight by 13% versus the legacy aluminum enclosure.">
+                <figcaption class="artifact-top">
+                  <span class="artifact-title">FSAE composite battery box</span>
+                  <span class="artifact-desc">Carbon-fiber, foam-core, and Kevlar enclosure cutting weight by 13% while
+                    meeting FSAE structural rules.</span>
+                </figcaption>
+                <div class="artifact-stage artifact-stage-padded">
+                  <img src="images/capstone-model.PNG"
+                    alt="CAD rendering of FSAE composite battery box and internal cell modules" loading="lazy">
+                </div>
+              </button>
+            </figure>
+
+            <figure class="tile bento-cell artifact-cell bento-cell-wide">
+              <button class="artifact-trigger" type="button" data-lightbox-src="images/capstone-testing.PNG"
+                data-lightbox-title="Instron Lap-Joint Shear Testing"
+                data-lightbox-caption="Physical shear testing fixture mounted in an Instron load frame to determine the optimal adhesive and mechanical lap-joint configuration for composite panel walls.">
+                <figcaption class="artifact-top">
+                  <span class="artifact-title">Instron composite lap-joint testing</span>
+                  <span class="artifact-desc">Destructive shear testing on an Instron load frame to optimize composite
+                    battery enclosure joint design.</span>
+                </figcaption>
+                <div class="artifact-stage artifact-stage-wide">
+                  <img src="images/capstone-testing.PNG"
+                    alt="Composite panel lap joint mounted in an Instron mechanical testing machine" loading="lazy">
+                </div>
+              </button>
+            </figure>
+          </div>
+        </section>
+
+        <!-- Education (Comfortable vertical rhythm so scroll progress tracks smoothly) -->
+        <section class="track-group section-education" id="education" data-track-section="education"
+          aria-labelledby="education-heading">
+          <div class="tile section-head">
+            <h2 id="education-heading" class="section-title">Education</h2>
+            <p class="section-lead">Graduate optimization and statistical modeling paired with hands-on mechanical
+              engineering.</p>
+          </div>
+
+          <div class="bento-grid">
+            <article class="tile bento-cell edu-cell">
+              <div class="bento-meta">
+                <span>New York, NY</span>
+                <span class="data-date">Dec 2022</span>
+              </div>
+              <h3 class="bento-title">Columbia University</h3>
+              <p class="edu-degree">Master of Science, Operations Research</p>
+              <p class="bento-copy">
+                Focused on quantitative decision modeling, stochastic simulation, and production machine learning.
+                Coursework included Probability &amp; Statistics, Optimization, Simulation, Machine Learning, Deep
+                Learning, and Transportation &amp; Logistics.
+              </p>
+            </article>
+
+            <article class="tile bento-cell edu-cell">
+              <div class="bento-meta">
+                <span>Seattle, WA</span>
+                <span class="data-date">Mar 2018</span>
+              </div>
+              <h3 class="bento-title">University of Washington</h3>
+              <p class="edu-degree">Bachelor of Science, Mechanical Engineering</p>
+              <p class="bento-copy">
+                Formula SAE Drivetrain Team Lead &mdash; managed a 6-member engineering team from CAD and FEA through
+                CNC machining and track testing, achieving a 3rd place overall finish at national competition.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <!-- Technical Specifications -->
+        <section class="tile track-section" id="specs" data-track-section="specs" aria-labelledby="specs-heading">
+          <div class="section-head">
+            <h2 id="specs-heading" class="section-title">Technical specifications</h2>
+          </div>
+
+          <dl class="spec-ledger">
+            <div class="spec-row">
+              <dt class="spec-key">Certifications</dt>
+              <dd class="spec-val">NCEES EIT (Engineer-in-Training), Databricks Certified Machine Learning Associate</dd>
+            </div>
+            <div class="spec-row">
+              <dt class="spec-key">Data &amp; AI</dt>
+              <dd class="spec-val">Python, SQL, Machine Learning, Applied GenAI, LLMs, RAG, Time-Series Anomaly Detection</dd>
+            </div>
+            <div class="spec-row">
+              <dt class="spec-key">Cloud &amp; Data Infrastructure</dt>
+              <dd class="spec-val">Azure DevOps, Databricks, MLflow, SAP S/4HANA, Qdrant, Google Cloud Storage, Firebase</dd>
+            </div>
+            <div class="spec-row">
+              <dt class="spec-key">BI &amp; Process Analytics</dt>
+              <dd class="spec-val">Process Mining (Celonis), Power BI, Spotfire, Grafana</dd>
+            </div>
+            <div class="spec-row">
+              <dt class="spec-key">Mechanical &amp; Simulation</dt>
+              <dd class="spec-val">SolidWorks CAD, Finite Element Analysis (ANSYS), Discrete Event Simulation, MATLAB,
+                CNC Machining</dd>
+            </div>
+          </dl>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Minimal Carbon Footer -->
+  <footer class="site-footer">
+    <div class="grid-shell footer-inner">
+      <div class="footer-id">
+        <span class="signal-dot" aria-hidden="true"></span>
+        <span>Johnson Ko &middot; Brooklyn, NY</span>
+      </div>
+      <nav class="footer-links" aria-label="Contact links">
+        <a href="mailto:hk3176@columbia.edu">hk3176@columbia.edu</a>
+        <a href="https://www.linkedin.com/in/hsushengko/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://github.com/jko0401" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="cv/HsuShengKo_resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
+        <a href="#visuals" target="_blank" rel="noopener noreferrer">Visuals</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- Full-resolution Image Inspection Lightbox -->
+  <dialog class="lightbox" id="lightbox" aria-labelledby="lightbox-title">
+    <div class="lightbox-shell">
+      <div class="lightbox-bar">
+        <h3 id="lightbox-title" class="lightbox-title"></h3>
+        <button class="lightbox-close" type="button" id="lightbox-close" aria-label="Close inspection view">
+          Close &times;
+        </button>
+      </div>
+      <div class="lightbox-media">
+        <img id="lightbox-img" src="" alt="">
+      </div>
+      <p id="lightbox-caption" class="lightbox-caption"></p>
+    </div>
+  </dialog>
+
+  <script src="scripts/main.js?v=6"></script>
 </body>
 
 </html>
