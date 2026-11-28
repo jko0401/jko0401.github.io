@@ -85,12 +85,8 @@ figure {
   margin-inline: auto;
 }
 
-.band-row {
-  border-bottom: 1px solid var(--border-grid);
-}
-
 .band-inner {
-  padding-top: 1px;
+  padding-block: 1px;
 }
 
 /* Unified tile surface: 1px hairline ring + 10px corners on 1px grid gap
@@ -162,122 +158,101 @@ figure {
   color: var(--ink-primary);
 }
 
-.header-links .header-visuals,
-.mobile-nav .mobile-visuals {
+.header-links .header-visuals {
   color: var(--accent-blue);
   font-weight: 500;
 }
 
-.header-links .header-visuals:hover,
-.mobile-nav .mobile-visuals:hover {
-  color: var(--ink-primary);
-}
-
-.nav-toggle {
-  display: none;
-  padding: 0.4rem 0.75rem;
-  border: 1px solid var(--ink-primary);
-  border-radius: var(--control-radius);
-  background-color: transparent;
-  color: var(--ink-primary);
-  font-family: var(--font-sans);
-  font-size: 0.875rem;
-  font-weight: 500;
-  cursor: pointer;
-}
-
-.mobile-nav {
-  display: none;
-  flex-direction: column;
-  background-color: var(--bg-surface);
-  border-top: 1px solid var(--border-grid);
-  padding: 0.75rem 1.5rem 1.25rem;
-}
-
-.mobile-nav.is-open {
-  display: flex;
-}
-
-.mobile-nav a {
-  padding-block: 0.65rem;
-  font-size: 0.95rem;
-  color: var(--ink-secondary);
-}
-
-.mobile-nav a:hover {
+.header-links .header-visuals:hover {
   color: var(--ink-primary);
 }
 
 /* ==========================================================================
-   Unified Hero Tile — One-liner always beside portrait + Currently/Previously
+   3-Tile Rounded Grid Hero (Left: Headline + Currently/Previously | Right: Portrait)
    ========================================================================== */
 
-.hero-unified {
-  padding: clamp(2rem, 4.2vw, 3.25rem) clamp(1.25rem, 4vw, 3rem);
-  display: flex;
-  flex-direction: column;
-  gap: clamp(1.5rem, 3vw, 2.25rem);
-  overflow: hidden;
+.hero-grid-tiles {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(120px, 28vw, 310px);
+  gap: 1px;
+  align-items: stretch;
 }
 
-.hero-top {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) clamp(84px, 19vw, 200px);
-  gap: clamp(1rem, 3.5vw, 3rem);
+.hero-left-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.hero-headline-tile {
+  flex: 1 1 auto;
+  padding: clamp(2rem, 4.5vw, 3.5rem) clamp(1.25rem, 3.5vw, 2.75rem);
+  display: flex;
   align-items: center;
 }
 
-.hero-top h1 {
-  font-size: clamp(1.35rem, 3.2vw, 2.65rem);
+.hero-headline-tile h1 {
+  font-size: clamp(1.35rem, 3.1vw, 2.6rem);
   font-weight: 500;
-  line-height: 1.22;
+  line-height: 1.24;
   letter-spacing: 0;
   max-width: 24ch;
+  min-height: 2.5em;
 }
 
 .name-accent {
   text-decoration: underline;
   text-decoration-color: var(--accent-orange);
-  text-decoration-thickness: 3px;
-  text-underline-offset: 6px;
+  text-decoration-thickness: 0.095em;
+  text-underline-offset: 0.14em;
 }
 
-.hero-status {
+.typewriter-phrase {
+  white-space: nowrap;
+}
+
+.typewriter-cursor {
+  display: inline-block;
+  width: 0.55em;
+  height: 0.095em;
+  background-color: var(--accent-orange);
+  vertical-align: -0.14em;
+  margin-left: 0.05em;
+}
+
+.hero-status-tile {
   display: grid;
-  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.35fr);
-  gap: 2.25rem;
-  max-width: 72ch;
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--border-grid);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 3vw, 2.5rem);
+  padding: clamp(1.25rem, 2.5vw, 1.75rem) clamp(1.25rem, 3.5vw, 2.75rem);
 }
 
 .status-label {
   font-size: 0.85rem;
   font-weight: 500;
   color: var(--ink-secondary);
-  margin-bottom: 0.35rem;
+  margin-bottom: 0.3rem;
 }
 
 .status-text {
   font-size: 0.925rem;
-  line-height: 1.55;
+  line-height: 1.5;
   color: var(--ink-primary);
 }
 
-.hero-portrait {
+.hero-portrait-tile {
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: center;
-  background-color: var(--bg-canvas);
-  border: 1px solid var(--border-grid);
-  border-radius: 6px;
-  padding: 0.5rem 0.5rem 0;
+  padding: clamp(1rem, 2.5vw, 1.75rem);
   overflow: hidden;
 }
 
-.hero-portrait img {
+.hero-portrait-tile img {
   width: 100%;
-  aspect-ratio: 1 / 1.08;
+  max-width: 240px;
+  aspect-ratio: 4 / 4.5;
   object-fit: cover;
   object-position: top center;
 }
@@ -829,19 +804,39 @@ figure {
     display: none;
   }
 
-  .header-links {
+  /* On narrow screens, show only the minimal blue Visuals link in the header */
+  .header-desktop-link {
     display: none;
   }
 
-  .nav-toggle {
-    display: inline-flex;
-    align-items: center;
+  /* Attach the 5px TE Signal Orange active progress bar directly to each section header tile */
+  [data-track-section] .section-head {
+    position: relative;
+  }
+
+  [data-track-section] .section-head::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 1.75rem;
+    bottom: 1.75rem;
+    width: 5px;
+    border-radius: 0 2px 2px 0;
+    background-color: var(--accent-orange);
+    transform: scaleY(0);
+    transform-origin: center;
+    opacity: 0;
+    transition: transform 320ms cubic-bezier(0.65, 0, 0.35, 1), opacity 220ms ease;
+  }
+
+  [data-track-section].is-section-active .section-head::before {
+    transform: scaleY(1);
+    opacity: 1;
   }
 }
 
 @media (max-width: 720px) {
   .header-inner,
-  .hero-unified,
   .section-head,
   .exp-block,
   .bento-cell,
@@ -851,14 +846,14 @@ figure {
     padding-inline: 1.25rem;
   }
 
-  .hero-status,
+  .hero-status-tile,
   .bento-grid,
   .spec-row {
     grid-template-columns: 1fr;
   }
 
-  .hero-status {
-    gap: 1.25rem;
+  .hero-status-tile {
+    gap: 0.9rem;
   }
 
   .edu-cell {

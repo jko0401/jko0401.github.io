@@ -1,29 +1,52 @@
-/* Interactive controls: stretch-and-bounce sticky rail indicator, mobile nav, archive toggle, lightbox */
+/* Interactive controls: typewriter hero, stretch-and-bounce rail + narrow section indicator, archive toggle, lightbox */
 
 (() => {
-  // Mobile navigation drawer
-  const navToggle = document.querySelector(".nav-toggle");
-  const mobileNav = document.getElementById("mobile-nav");
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  if (navToggle && mobileNav) {
-    navToggle.addEventListener("click", () => {
-      const isOpen = mobileNav.classList.toggle("is-open");
-      navToggle.setAttribute("aria-expanded", String(isOpen));
-    });
+  // 1. Typewriter animation cycling through factories / hardware / skilled humans
+  const typewriterEl = document.getElementById("typewriter-word");
+  if (typewriterEl) {
+    const words = ["factories.", "hardware.", "skilled humans."];
+    const typeSpeed = 100;
+    const deleteSpeed = 75;
+    const pauseTime = 2000;
 
-    mobileNav.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => {
-        mobileNav.classList.remove("is-open");
-        navToggle.setAttribute("aria-expanded", "false");
-      });
-    });
+    if (prefersReducedMotion) {
+      typewriterEl.textContent = "factories, hardware, and skilled humans.";
+    } else {
+      let wordIndex = 0;
+      let charIndex = words[0].length;
+      let isDeleting = true;
+
+      const typeEffect = () => {
+        const currentWord = words[wordIndex];
+        typewriterEl.textContent = currentWord.substring(0, charIndex);
+
+        if (!isDeleting && charIndex < currentWord.length) {
+          charIndex++;
+          setTimeout(typeEffect, typeSpeed);
+        } else if (isDeleting && charIndex > 0) {
+          charIndex--;
+          setTimeout(typeEffect, deleteSpeed);
+        } else if (!isDeleting) {
+          isDeleting = true;
+          setTimeout(typeEffect, pauseTime);
+        } else {
+          isDeleting = false;
+          wordIndex = (wordIndex + 1) % words.length;
+          setTimeout(typeEffect, 500);
+        }
+      };
+
+      // Hold the initial word cleanly before starting the first delete cycle
+      setTimeout(typeEffect, pauseTime);
+    }
   }
 
-  // Sticky left-rail scroll spy + stretch-and-bounce indicator with easeInOutCubic ramp
+  // 2. Sticky left-rail scroll spy (desktop) + attached section indicator (narrow screens)
   const sections = Array.from(document.querySelectorAll("[data-track-section]"));
   const railLinks = Array.from(document.querySelectorAll("[data-rail-link]"));
   const railIndicator = document.getElementById("rail-indicator");
-  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const INDICATOR_INSET_Y = 5;
   const ANIMATION_MS = 480;
@@ -39,7 +62,6 @@
     return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
   }
 
-  // Damped overshoot wave: exact 0 at t <= 0.5 and t = 1, smooth bounce in settle phase
   function bounceWave(t) {
     if (t <= 0.5 || t >= 1) return 0;
     const u = (t - 0.5) / 0.5;
@@ -87,8 +109,6 @@
 
     function step(now) {
       const t = Math.min(1, (now - startTime) / ANIMATION_MS);
-
-      // Leading edge accelerates ahead on easeInOutCubic; trailing edge follows to create stretch
       const lead = easeInOutCubic(Math.min(1, t / 0.72));
       const trail = easeInOutCubic(Math.max(0, (t - 0.22) / 0.78));
       const overshoot = direction * BOUNCE_PX * bounceWave(t);
@@ -117,10 +137,16 @@
     animFrameId = requestAnimationFrame(step);
   }
 
-  function setActiveRail(sectionId, immediate = false) {
+  function setActiveSection(sectionId, immediate = false) {
     if (sectionId === activeSectionId && !immediate) return;
     activeSectionId = sectionId;
 
+    // Toggle active class on each section tile (drives narrow-screen attached bar)
+    sections.forEach((section) => {
+      section.classList.toggle("is-section-active", section.dataset.trackSection === sectionId);
+    });
+
+    // Update desktop sticky rail links + sliding indicator
     let matchedLink = null;
     railLinks.forEach((link) => {
       const isMatch = link.dataset.railLink === sectionId;
@@ -138,7 +164,7 @@
     }
   }
 
-  if (sections.length > 0 && railLinks.length > 0) {
+  if (sections.length > 0) {
     const updateActiveFromScroll = (immediate = false) => {
       const scrollY = window.scrollY;
       const viewportH = window.innerHeight;
@@ -158,7 +184,7 @@
         currentId = sections[sections.length - 1].dataset.trackSection;
       }
 
-      setActiveRail(currentId, immediate);
+      setActiveSection(currentId, immediate);
     };
 
     window.addEventListener("scroll", () => updateActiveFromScroll(false), { passive: true });
@@ -166,7 +192,7 @@
     updateActiveFromScroll(true);
   }
 
-  // Two-mode Engineering & Data archive toggle
+  // 3. Two-mode Engineering & Data archive toggle
   const tabButtons = Array.from(document.querySelectorAll("[data-gallery-tab]"));
   const panels = {
     data: document.getElementById("panel-data"),
@@ -200,7 +226,7 @@
     });
   });
 
-  // Accessible image inspection lightbox
+  // 4. Accessible image inspection lightbox
   const lightbox = document.getElementById("lightbox");
   const lightboxImg = document.getElementById("lightbox-img");
   const lightboxTitle = document.getElementById("lightbox-title");

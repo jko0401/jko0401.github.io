@@ -12,7 +12,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="styles/main.css?v=9">
+  <link rel="stylesheet" href="styles/main.css?v=12">
   <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
 </head>
 
@@ -25,55 +25,46 @@
         <span>Johnson Ko</span>
       </a>
 
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav"
-        aria-label="Toggle navigation menu">
-        Menu
-      </button>
-
       <nav class="header-links" aria-label="External links">
-        <a href="https://www.linkedin.com/in/hsushengko/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a href="https://github.com/jko0401" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="cv/HsuShengKo_resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
+        <a class="header-desktop-link" href="https://www.linkedin.com/in/hsushengko/" target="_blank"
+          rel="noopener noreferrer">LinkedIn</a>
+        <a class="header-desktop-link" href="https://github.com/jko0401" target="_blank"
+          rel="noopener noreferrer">GitHub</a>
+        <a class="header-desktop-link" href="cv/HsuShengKo_resume.pdf" target="_blank"
+          rel="noopener noreferrer">Resume</a>
         <a class="header-visuals" href="https://www.johnsonko.com" target="_blank" rel="noopener noreferrer">Visuals</a>
       </nav>
     </div>
-
-    <!-- Mobile Section Drawer -->
-    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
-      <a href="#experience">Experience</a>
-      <a href="#projects">Selected projects</a>
-      <a href="#gallery">Engineering &amp; data archive</a>
-      <a href="#education">Education</a>
-      <a href="#specs">Technical specifications</a>
-      <a href="cv/HsuShengKo_resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
-      <a class="mobile-visuals" href="https://www.johnsonko.com" target="_blank" rel="noopener noreferrer">Visuals</a>
-    </nav>
   </header>
 
-  <!-- Full-bleed architectural band so the horizontal seam aligns 100% with the hero box -->
+  <!-- Full-bleed architectural band: 3-tile rounded grid hero matching the rest of the layout -->
   <div class="band-row">
     <div class="grid-shell band-inner">
-      <section class="tile hero-unified" aria-labelledby="hero-heading">
-        <div class="hero-top">
-          <h1 id="hero-heading">
-            <span class="name-accent">Johnson Ko</span> builds AI tools for factories, hardware, and skilled humans.
-          </h1>
-
-          <div class="hero-portrait">
-            <img src="images/profile.png" alt="Portrait of Johnson Ko" width="380" height="440">
+      <section class="hero-grid-tiles" aria-labelledby="hero-heading">
+        <div class="hero-left-stack">
+          <div class="tile hero-headline-tile">
+            <h1 id="hero-heading">
+              <span class="name-accent">Johnson Ko</span> builds AI tools for
+              <span class="typewriter-phrase"><span id="typewriter-word">factories.</span><span
+                  class="typewriter-cursor" aria-hidden="true"></span></span>
+            </h1>
           </div>
+
+          <dl class="tile hero-status-tile">
+            <div class="status-col">
+              <dt class="status-label">Currently</dt>
+              <dd class="status-text">Data Scientist @ ASML</dd>
+            </div>
+            <div class="status-col">
+              <dt class="status-label">Previously</dt>
+              <dd class="status-text">Design Engineer @ Terex (Genie)</dd>
+            </div>
+          </dl>
         </div>
 
-        <dl class="hero-status">
-          <div class="status-col">
-            <dt class="status-label">Currently</dt>
-            <dd class="status-text">Data Scientist @ ASML</dd>
-          </div>
-          <div class="status-col">
-            <dt class="status-label">Previously</dt>
-            <dd class="status-text">Design Engineer @ Terex (Genie)</dd>
-          </div>
-        </dl>
+        <div class="tile hero-portrait-tile">
+          <img src="images/profile.png" alt="Portrait of Johnson Ko" width="380" height="440">
+        </div>
       </section>
     </div>
   </div>
@@ -89,8 +80,8 @@
             <span class="rail-indicator" id="rail-indicator" aria-hidden="true"></span>
             <a class="rail-link is-active" href="#experience" data-rail-link="experience">Experience</a>
             <a class="rail-link" href="#projects" data-rail-link="projects">Selected projects</a>
-            <a class="rail-link" href="#gallery" data-rail-link="gallery">Engineering &amp; data archive</a>
             <a class="rail-link" href="#education" data-rail-link="education">Education</a>
+            <a class="rail-link" href="#gallery" data-rail-link="gallery">Engineering &amp; data archive</a>
             <a class="rail-link" href="#specs" data-rail-link="specs">Technical specifications</a>
           </nav>
         </div>
@@ -219,6 +210,45 @@
               <div class="inline-links">
                 <a href="#gallery" data-switch-gallery="mechanical">Inspect hardware &amp; test photos &darr;</a>
               </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Education (Above Engineering & Data Archive) -->
+        <section class="track-group section-education" id="education" data-track-section="education"
+          aria-labelledby="education-heading">
+          <div class="tile section-head">
+            <h2 id="education-heading" class="section-title">Education</h2>
+            <p class="section-lead">Graduate optimization and statistical modeling paired with hands-on mechanical
+              engineering.</p>
+          </div>
+
+          <div class="bento-grid">
+            <article class="tile bento-cell edu-cell">
+              <div class="bento-meta">
+                <span>New York, NY</span>
+                <span class="data-date">Dec 2022</span>
+              </div>
+              <h3 class="bento-title">Columbia University</h3>
+              <p class="edu-degree">Master of Science, Operations Research</p>
+              <p class="bento-copy">
+                Focused on quantitative decision modeling, stochastic simulation, and production machine learning.
+                Coursework included Probability &amp; Statistics, Optimization, Simulation, Machine Learning, Deep
+                Learning, and Transportation &amp; Logistics.
+              </p>
+            </article>
+
+            <article class="tile bento-cell edu-cell">
+              <div class="bento-meta">
+                <span>Seattle, WA</span>
+                <span class="data-date">Mar 2018</span>
+              </div>
+              <h3 class="bento-title">University of Washington</h3>
+              <p class="edu-degree">Bachelor of Science, Mechanical Engineering</p>
+              <p class="bento-copy">
+                Formula SAE Drivetrain Team Lead &mdash; managed a 6-member engineering team from CAD and FEA through
+                CNC machining and track testing, achieving a 3rd place overall finish at national competition.
+              </p>
             </article>
           </div>
         </section>
@@ -433,45 +463,6 @@
           </div>
         </section>
 
-        <!-- Education (Comfortable vertical rhythm so scroll progress tracks smoothly) -->
-        <section class="track-group section-education" id="education" data-track-section="education"
-          aria-labelledby="education-heading">
-          <div class="tile section-head">
-            <h2 id="education-heading" class="section-title">Education</h2>
-            <p class="section-lead">Graduate optimization and statistical modeling paired with hands-on mechanical
-              engineering.</p>
-          </div>
-
-          <div class="bento-grid">
-            <article class="tile bento-cell edu-cell">
-              <div class="bento-meta">
-                <span>New York, NY</span>
-                <span class="data-date">Dec 2022</span>
-              </div>
-              <h3 class="bento-title">Columbia University</h3>
-              <p class="edu-degree">Master of Science, Operations Research</p>
-              <p class="bento-copy">
-                Focused on quantitative decision modeling, stochastic simulation, and production machine learning.
-                Coursework included Probability &amp; Statistics, Optimization, Simulation, Machine Learning, Deep
-                Learning, and Transportation &amp; Logistics.
-              </p>
-            </article>
-
-            <article class="tile bento-cell edu-cell">
-              <div class="bento-meta">
-                <span>Seattle, WA</span>
-                <span class="data-date">Mar 2018</span>
-              </div>
-              <h3 class="bento-title">University of Washington</h3>
-              <p class="edu-degree">Bachelor of Science, Mechanical Engineering</p>
-              <p class="bento-copy">
-                Formula SAE Drivetrain Team Lead &mdash; managed a 6-member engineering team from CAD and FEA through
-                CNC machining and track testing, achieving a 3rd place overall finish at national competition.
-              </p>
-            </article>
-          </div>
-        </section>
-
         <!-- Technical Specifications -->
         <section class="tile track-section" id="specs" data-track-section="specs" aria-labelledby="specs-heading">
           <div class="section-head">
@@ -542,7 +533,7 @@
     </div>
   </dialog>
 
-  <script src="scripts/main.js?v=6"></script>
+  <script src="scripts/main.js?v=10"></script>
 </body>
 
 </html>
