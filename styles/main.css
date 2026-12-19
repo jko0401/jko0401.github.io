@@ -382,6 +382,11 @@ figure {
   line-height: 1.35;
 }
 
+.exp-role-note {
+  font-weight: 400;
+  color: var(--ink-secondary);
+}
+
 .exp-org {
   font-size: 0.925rem;
   color: var(--ink-secondary);

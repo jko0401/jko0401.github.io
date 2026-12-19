@@ -6,13 +6,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Johnson Ko — Data Scientist &amp; Mechanical Engineer</title>
   <meta name="description"
-    content="Portfolio of Johnson (Hsu-Sheng) Ko — Data Scientist combining mechanical engineering, operations research, and manufacturing AI/ML." />
+    content="Portfolio of Johnson (Hsu-Sheng) Ko — Lead Data Scientist combining mechanical engineering, operations research, and manufacturing AI/ML." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
     href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="styles/main.css?v=12">
+  <link rel="stylesheet" href="styles/main.css?v=13">
   <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
 </head>
 
@@ -30,7 +30,7 @@
           rel="noopener noreferrer">LinkedIn</a>
         <a class="header-desktop-link" href="https://github.com/jko0401" target="_blank"
           rel="noopener noreferrer">GitHub</a>
-        <a class="header-desktop-link" href="cv/HsuShengKo_resume.pdf" target="_blank"
+        <a class="header-desktop-link" href="cv/JohnsonKo_resume.pdf" target="_blank"
           rel="noopener noreferrer">Resume</a>
         <a class="header-visuals" href="https://www.johnsonko.com" target="_blank" rel="noopener noreferrer">Visuals</a>
       </nav>
@@ -53,7 +53,7 @@
           <dl class="tile hero-status-tile">
             <div class="status-col">
               <dt class="status-label">Currently</dt>
-              <dd class="status-text">Data Scientist @ ASML</dd>
+              <dd class="status-text">Lead Data Scientist @ ASML</dd>
             </div>
             <div class="status-col">
               <dt class="status-label">Previously</dt>
@@ -99,32 +99,29 @@
             <article class="exp-block">
               <div class="exp-header">
                 <div>
-                  <h3 class="exp-role">Data Scientist</h3>
+                  <h3 class="exp-role">Lead Data Scientist <span class="exp-role-note">(Manufacturing AI/ML Program)</span></h3>
                   <p class="exp-org">ASML &middot; Wilton, CT</p>
                 </div>
                 <span class="data-date">Jan 2023 &ndash; Present</span>
               </div>
               <ul class="bullet-list">
-                <li>Directed the manufacturing AI/ML technical roadmap and delivery schedule for a <span
-                    class="data-num">~$5M</span> portfolio of initiatives, aligning scope, cross-team dependencies, and
-                  launch milestones across Engineering, Operations, and IT.</li>
-                <li>Led end-to-end technical delivery of a time-series anomaly detection system from analysis prototype
-                  to production alerting; mentored junior contributors and validated detection against actual factory
-                  incidents, preventing <span class="data-num">~$300K</span> in rework and scrap.</li>
-                <li>Delivered the factory's first production GenAI training document generation application,
-                  architecting
-                  pipelines to synthesize unstructured work instructions and realizing <span
+                <li>Deployed a polishing optimization AI decision app; adopted by 6 technicians across 3 machines in one
+                  work center, cutting cycle time by <span class="data-num">30%</span> with zero quality incidents.</li>
+                <li>Turned a polisher crash root-cause investigation into a production vibration alerting tool, defining
+                  alert rules with Process Engineering; adopted by 8 technicians across 5 machines in one work center,
+                  preventing <span class="data-num">~$300K</span> in rework and scrap.</li>
+                <li>Drove data reliability for the factory's PLC-to-Azure sensor pipeline as its go-to SME; decoded
+                  legacy PLC logic into tag dictionaries, traced silent failure points across OT, IT, and Cloud teams,
+                  and pushed for health monitoring, cutting equipment onboarding from <span class="data-num">4 weeks to
+                    under 3 days</span>.</li>
+                <li>Mined SAP business process data in Celonis, identifying bottlenecks and setting automated alerts,
+                  cutting scrap cycle time by <span class="data-num">2 weeks</span> and freeing <span
+                    class="data-num">~$500K</span> in working capital.</li>
+                <li>Launched the factory's first GenAI training document writer; generated <span
+                    class="data-num">400</span> training documents to ramp 20+ new hire technicians, with <span
                     class="data-num">~$1.8M</span> in estimated engineering labor savings.</li>
-                <li>Served as technical SME for factory IoT sensor infrastructure (PLC to Azure); established cross-team
-                  RACI governance and pipeline segment SLAs, reducing equipment onboarding time from <span
-                    class="data-num">4 weeks to 3 days</span> while implementing automated health monitoring.</li>
-                <li>Led two data engineers and partnered with software developers to deliver production ML systems; ran
-                  UAT and scoped features into tiered releases to meet hard launch dates, while collaborating with
-                  architects to resolve pipeline stability and latency bottlenecks.</li>
-                <li>Productized process mining capabilities using Celonis and SAP enterprise data; mapped complex
-                  business processes to identify bottlenecks, reducing scrap cycle time by <span class="data-num">2
-                    weeks</span> and freeing <span class="data-num">~$500K</span> in working capital.
-                </li>
+                <li>Led 2 data engineers from PoC to production; scoped a <span class="data-num">~$5M</span> portfolio
+                  of manufacturing AI use cases and mentored interns.</li>
               </ul>
             </article>
 
@@ -137,15 +134,15 @@
                 <span class="data-date">May 2018 &ndash; Apr 2020</span>
               </div>
               <ul class="bullet-list">
-                <li>Directed cross-site component validation program across <span class="data-num">5</span> global
-                  manufacturing facilities; unified scheduling, eliminated duplicated test work, and delivered
-                  implementation ahead of schedule with <span class="data-num">~$100K</span> in additional cost savings.
-                </li>
-                <li>Built and deployed a production end-of-line quality check tool ensuring final machine configuration
-                  and weight data is accurate.</li>
-                <li>Constructed a steel component pricing Random Forest model boosting price prediction accuracy from
-                  <span class="data-num">70% to 94%</span>.
-                </li>
+                <li>Developed a barcode-scanning web app checking unit weights against ERP baselines; brought label
+                  accuracy within <span class="data-num">1%</span> and cut entry time by <span class="data-num">~60
+                    sec/unit</span>.</li>
+                <li>Automated ERP BOM revision diffs with a Python/SQL desktop tool, replacing manual comparisons across
+                  departments.</li>
+                <li>Trained a Random Forest pricing model on steel price and volume data, raising accuracy from <span
+                    class="data-num">70% to 94%</span>.</li>
+                <li>Led validation across <span class="data-num">5</span> global facilities and international supplier
+                  audits; resolved steel standard issues to restart halted US production.</li>
               </ul>
             </article>
           </div>
@@ -155,11 +152,28 @@
         <section class="track-group" id="projects" data-track-section="projects" aria-labelledby="projects-heading">
           <div class="tile section-head">
             <h2 id="projects-heading" class="section-title">Selected projects</h2>
-            <p class="section-lead">Applied generative AI, operations research simulation, and composite mechanical
-              systems.</p>
+            <p class="section-lead">Color science tooling, applied generative AI, operations research simulation, and
+              composite mechanical systems.</p>
           </div>
 
           <div class="bento-grid">
+            <article class="tile bento-cell">
+              <div class="bento-meta">
+                <span>Personal Project &middot; Color Science</span>
+                <span class="data-date">Jul 2026</span>
+              </div>
+              <h3 class="bento-title">Radachrome</h3>
+              <p class="bento-copy">
+                Built a real-time vectorscope and waveform app with AI coding agents to measure color, saturation, skin
+                tones, and luminance while editing photos. Used DOE to break down the color of popular film stocks and
+                reproduce them in photos; sold the looks as presets and shared color grading tutorials on social media.
+              </p>
+              <div class="inline-links">
+                <a href="https://www.instagram.com/j.kozy_/reel/DbA9viuxq95/" target="_blank"
+                  rel="noopener noreferrer">Watch demo &nearr;</a>
+              </div>
+            </article>
+
             <article class="tile bento-cell">
               <div class="bento-meta">
                 <span>Personal Project &middot; Applied GenAI</span>
@@ -167,9 +181,8 @@
               </div>
               <h3 class="bento-title">GenAI Script Writer &amp; Video Editor</h3>
               <p class="bento-copy">
-                Built an AI content creation application leveraging GPT-4o vision for video annotation, LLMs for script
-                and shot-list generation, and RAG retrieval over scalable Google Cloud Storage, Firebase, and Qdrant
-                vector pipelines.
+                Built a multimodal AI workflow utilizing GPT-4o vision for video annotation, LLMs for scripts and shot
+                lists, and RAG for retrieval to create a fully rendered video from raw footage.
               </p>
               <div class="inline-links">
                 <a href="https://youtu.be/v5cmjobprG4" target="_blank" rel="noopener noreferrer">Watch demo &nearr;</a>
@@ -195,7 +208,7 @@
               </div>
             </article>
 
-            <article class="tile bento-cell bento-cell-wide">
+            <article class="tile bento-cell">
               <div class="bento-meta">
                 <span>University of Washington &middot; Mechanical Capstone</span>
                 <span class="data-date">Mar 2018</span>
@@ -233,7 +246,7 @@
               <p class="edu-degree">Master of Science, Operations Research</p>
               <p class="bento-copy">
                 Focused on quantitative decision modeling, stochastic simulation, and production machine learning.
-                Coursework included Probability &amp; Statistics, Optimization, Simulation, Machine Learning, Deep
+                Coursework included Optimization, Simulation, Probability &amp; Statistics, Machine Learning, Deep
                 Learning, and Transportation &amp; Logistics.
               </p>
             </article>
@@ -247,7 +260,7 @@
               <p class="edu-degree">Bachelor of Science, Mechanical Engineering</p>
               <p class="bento-copy">
                 Formula SAE Drivetrain Team Lead &mdash; managed a 6-member engineering team from CAD and FEA through
-                CNC machining and track testing, achieving a 3rd place overall finish at national competition.
+                CNC machining and track testing, finishing 3rd place overall at national competition.
               </p>
             </article>
           </div>
@@ -279,11 +292,11 @@
             <figure class="tile bento-cell artifact-cell">
               <button class="artifact-trigger" type="button" data-lightbox-src="images/genie-unitandon.PNG"
                 data-lightbox-title="End-of-Line Weight &amp; Configuration Check Tool"
-                data-lightbox-caption="Production shop-floor tool deployed at Terex (Genie) comparing scanned unit weight against an internal engineering database of 3,000+ rows to flag tolerance deviations before shipping.">
+                data-lightbox-caption="Barcode-scanning web app deployed at Terex (Genie) checking scanned unit weights against ERP baselines, bringing label accuracy within 1% and cutting entry time by ~60 sec/unit.">
                 <figcaption class="artifact-top">
                   <span class="artifact-title">End-of-line weight &amp; quality check tool</span>
-                  <span class="artifact-desc">Validates scanned machine weight against a 3,000+ row engineering
-                    tolerance database before shipment.</span>
+                  <span class="artifact-desc">Barcode-scanning web app checking unit weights against ERP baselines;
+                    label accuracy within 1%.</span>
                 </figcaption>
                 <div class="artifact-stage artifact-stage-padded">
                   <img src="images/genie-unitandon.PNG" alt="Genie end-of-line machine weight validation web interface"
@@ -295,11 +308,11 @@
             <figure class="tile bento-cell artifact-cell">
               <button class="artifact-trigger" type="button" data-lightbox-src="images/bom-tool.PNG"
                 data-lightbox-title="ERP BOM Comparison Tool"
-                data-lightbox-caption="Flask web application querying Bill of Materials structures directly from the company ERP system, highlighting part deltas and quantity changes with Excel export.">
+                data-lightbox-caption="Python/SQL tool automating ERP Bill of Materials revision diffs, highlighting part deltas and quantity changes with Excel export to replace manual comparisons across departments.">
                 <figcaption class="artifact-top">
                   <span class="artifact-title">ERP bill of materials comparison tool</span>
-                  <span class="artifact-desc">Flask tool querying live ERP BOM hierarchies to diff unique parts and
-                    quantity deltas with Excel export.</span>
+                  <span class="artifact-desc">Python/SQL tool automating ERP BOM revision diffs of unique parts and
+                    quantity deltas, with Excel export.</span>
                 </figcaption>
                 <div class="artifact-stage artifact-stage-padded">
                   <img src="images/bom-tool.PNG" alt="Genie ERP Bill of Materials comparison tool interface"
@@ -472,27 +485,25 @@
           <dl class="spec-ledger">
             <div class="spec-row">
               <dt class="spec-key">Certifications</dt>
-              <dd class="spec-val">NCEES EIT (Engineer-in-Training), Databricks Certified Machine Learning Associate
-              </dd>
+              <dd class="spec-val">NCEES EIT (Engineer-in-Training), NIMS Machining Level 1, Databricks Certified Machine
+                Learning Associate</dd>
             </div>
             <div class="spec-row">
               <dt class="spec-key">Data &amp; AI</dt>
-              <dd class="spec-val">Python, SQL, Machine Learning, Applied GenAI, LLMs, RAG, Time-Series Anomaly
-                Detection</dd>
+              <dd class="spec-val">Python, SQL, Machine Learning, XGBoost, Time-Series Anomaly Detection, Applied GenAI,
+                LLMs, RAG</dd>
+            </div>
+            <div class="spec-row">
+              <dt class="spec-key">Hardware &amp; Manufacturing</dt>
+              <dd class="spec-val">DFM, SPC, DOE, GD&amp;T, SolidWorks, Siemens NX, ANSYS (FEA)</dd>
             </div>
             <div class="spec-row">
               <dt class="spec-key">Cloud &amp; Data Infrastructure</dt>
-              <dd class="spec-val">Azure DevOps, Databricks, MLflow, SAP S/4HANA, Qdrant, Google Cloud Storage, Firebase
-              </dd>
+              <dd class="spec-val">Databricks, MLflow, SAP S/4HANA</dd>
             </div>
             <div class="spec-row">
               <dt class="spec-key">BI &amp; Process Analytics</dt>
               <dd class="spec-val">Process Mining (Celonis), Power BI, Spotfire, Grafana</dd>
-            </div>
-            <div class="spec-row">
-              <dt class="spec-key">Mechanical &amp; Simulation</dt>
-              <dd class="spec-val">SolidWorks CAD, Finite Element Analysis (ANSYS), Discrete Event Simulation, MATLAB,
-                CNC Machining</dd>
             </div>
           </dl>
         </section>
@@ -511,7 +522,7 @@
         <a href="mailto:hk3176@columbia.edu">hk3176@columbia.edu</a>
         <a href="https://www.linkedin.com/in/hsushengko/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         <a href="https://github.com/jko0401" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="cv/HsuShengKo_resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
+        <a href="cv/JohnsonKo_resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
         <a href="https://www.johnsonko.com" target="_blank" rel="noopener noreferrer">Visuals</a>
       </nav>
     </div>
