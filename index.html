@@ -12,7 +12,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="styles/main.css?v=13">
+  <link rel="stylesheet" href="styles/main.css?v=14">
   <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
 </head>
 
@@ -30,9 +30,9 @@
           rel="noopener noreferrer">LinkedIn</a>
         <a class="header-desktop-link" href="https://github.com/jko0401" target="_blank"
           rel="noopener noreferrer">GitHub</a>
-        <a class="header-desktop-link" href="cv/JohnsonKo_resume.pdf" target="_blank"
-          rel="noopener noreferrer">Resume</a>
-        <a class="header-visuals" href="https://www.johnsonko.com" target="_blank" rel="noopener noreferrer">Visuals</a>
+        <a href="cv/JohnsonKo_resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
+        <a href="mailto:hk3176@columbia.edu">Email</a>
+        <a class="header-creative" href="https://www.johnsonko.com" target="_blank" rel="noopener noreferrer">Creative</a>
       </nav>
     </div>
   </header>
@@ -45,8 +45,9 @@
           <div class="tile hero-headline-tile">
             <h1 id="hero-heading">
               <span class="name-accent">Johnson Ko</span> builds AI tools for
-              <span class="typewriter-phrase"><span id="typewriter-word">factories.</span><span
-                  class="typewriter-cursor" aria-hidden="true"></span></span>
+              <span class="visually-hidden">factories, hardware, and skilled humans.</span>
+              <span class="typewriter-phrase" aria-hidden="true"><span id="typewriter-word">factories.</span><span
+                  class="typewriter-cursor"></span></span>
             </h1>
           </div>
 
@@ -63,7 +64,7 @@
         </div>
 
         <div class="tile hero-portrait-tile">
-          <img src="images/profile.png" alt="Portrait of Johnson Ko" width="380" height="440">
+          <img src="images/web/profile.webp" alt="Portrait of Johnson Ko" width="480" height="508">
         </div>
       </section>
     </div>
@@ -82,7 +83,7 @@
             <a class="rail-link" href="#projects" data-rail-link="projects">Selected projects</a>
             <a class="rail-link" href="#education" data-rail-link="education">Education</a>
             <a class="rail-link" href="#gallery" data-rail-link="gallery">Engineering &amp; data archive</a>
-            <a class="rail-link" href="#specs" data-rail-link="specs">Technical specifications</a>
+            <a class="rail-link" href="#specs" data-rail-link="specs">Skills &amp; certifications</a>
           </nav>
         </div>
       </aside>
@@ -272,26 +273,25 @@
             <div>
               <h2 id="gallery-heading" class="section-title">Engineering &amp; data archive</h2>
               <p class="section-lead">Production shop-floor software, CAD assemblies, FEA, and physical testing. Select
-                any panel to inspect full resolution.</p>
+                any panel to enlarge it.</p>
             </div>
 
             <div class="mode-switch" role="tablist" aria-label="Archive discipline selector">
-              <button class="mode-btn is-active" type="button" role="tab" id="tab-data" aria-selected="true"
-                aria-controls="panel-data" data-gallery-tab="data">
-                Data &amp; tools
-              </button>
-              <button class="mode-btn" type="button" role="tab" id="tab-mechanical" aria-selected="false"
+              <button class="mode-btn is-active" type="button" role="tab" id="tab-mechanical" aria-selected="true"
                 aria-controls="panel-mechanical" data-gallery-tab="mechanical">
                 Mechanical
+              </button>
+              <button class="mode-btn" type="button" role="tab" id="tab-data" aria-selected="false" tabindex="-1"
+                aria-controls="panel-data" data-gallery-tab="data">
+                Data &amp; tools
               </button>
             </div>
           </div>
 
           <!-- Data & Tools Grid -->
-          <div class="bento-grid" id="panel-data" role="tabpanel" aria-labelledby="tab-data">
+          <div class="bento-grid is-hidden" id="panel-data" role="tabpanel" aria-labelledby="tab-data" hidden>
             <figure class="tile bento-cell artifact-cell">
               <button class="artifact-trigger" type="button" data-lightbox-src="images/genie-unitandon.PNG"
-                data-lightbox-title="End-of-Line Weight &amp; Configuration Check Tool"
                 data-lightbox-caption="Barcode-scanning web app deployed at Terex (Genie) checking scanned unit weights against ERP baselines, bringing label accuracy within 1% and cutting entry time by ~60 sec/unit.">
                 <figcaption class="artifact-top">
                   <span class="artifact-title">End-of-line weight &amp; quality check tool</span>
@@ -299,7 +299,7 @@
                     label accuracy within 1%.</span>
                 </figcaption>
                 <div class="artifact-stage artifact-stage-padded">
-                  <img src="images/genie-unitandon.PNG" alt="Genie end-of-line machine weight validation web interface"
+                  <img src="images/web/genie-unitandon.webp" width="800" height="513" alt="Genie end-of-line machine weight validation web interface"
                     loading="lazy">
                 </div>
               </button>
@@ -307,7 +307,6 @@
 
             <figure class="tile bento-cell artifact-cell">
               <button class="artifact-trigger" type="button" data-lightbox-src="images/bom-tool.PNG"
-                data-lightbox-title="ERP BOM Comparison Tool"
                 data-lightbox-caption="Python/SQL tool automating ERP Bill of Materials revision diffs, highlighting part deltas and quantity changes with Excel export to replace manual comparisons across departments.">
                 <figcaption class="artifact-top">
                   <span class="artifact-title">ERP bill of materials comparison tool</span>
@@ -315,7 +314,7 @@
                     quantity deltas, with Excel export.</span>
                 </figcaption>
                 <div class="artifact-stage artifact-stage-padded">
-                  <img src="images/bom-tool.PNG" alt="Genie ERP Bill of Materials comparison tool interface"
+                  <img src="images/web/bom-tool.webp" width="800" height="247" alt="Genie ERP Bill of Materials comparison tool interface"
                     loading="lazy">
                 </div>
               </button>
@@ -323,7 +322,6 @@
 
             <figure class="tile bento-cell artifact-cell">
               <button class="artifact-trigger" type="button" data-lightbox-src="images/capstone-clt.PNG"
-                data-lightbox-title="Classical Laminate Theory vs. Physical Bend Test"
                 data-lightbox-caption="MATLAB simulation curve compared directly against Instron 3-point bending load-extension test data, achieving under 10% prediction error for composite laminate stiffness.">
                 <figcaption class="artifact-top">
                   <span class="artifact-title">Laminate deflection model vs. physical test</span>
@@ -331,7 +329,7 @@
                     3-point bending measurements.</span>
                 </figcaption>
                 <div class="artifact-stage artifact-stage-padded">
-                  <img src="images/capstone-clt.PNG"
+                  <img src="images/web/capstone-clt.webp" width="608" height="462"
                     alt="Plot comparing theoretical MATLAB laminate deflection versus actual physical test curve"
                     loading="lazy">
                 </div>
@@ -340,7 +338,6 @@
 
             <figure class="tile bento-cell artifact-cell">
               <button class="artifact-trigger" type="button" data-lightbox-src="images/trap-dash.PNG"
-                data-lightbox-title="Electronic Music Audio Feature Explorer"
                 data-lightbox-caption="Interactive Dash Plotly dashboard backed by PostgreSQL combining scraped YouTube release data with Spotify audio features for cross-genre statistical exploration.">
                 <figcaption class="artifact-top">
                   <span class="artifact-title">Spotify &amp; YouTube genre analytics dashboard</span>
@@ -348,7 +345,7 @@
                     with Spotify audio features.</span>
                 </figcaption>
                 <div class="artifact-stage">
-                  <img src="images/trap-dash.PNG"
+                  <img src="images/web/trap-dash.webp" width="800" height="618"
                     alt="Interactive Dash Plotly dashboard exploring Spotify and YouTube audio feature distributions"
                     loading="lazy">
                 </div>
@@ -357,19 +354,17 @@
           </div>
 
           <!-- Mechanical Engineering Grid -->
-          <div class="bento-grid is-hidden" id="panel-mechanical" role="tabpanel" aria-labelledby="tab-mechanical"
-            hidden>
-            <figure class="tile bento-cell artifact-cell">
+          <div class="bento-grid" id="panel-mechanical" role="tabpanel" aria-labelledby="tab-mechanical">
+            <figure class="tile bento-cell artifact-cell bento-cell-wide">
               <button class="artifact-trigger" type="button" data-lightbox-src="images/t29-assy.PNG"
-                data-lightbox-title="UWFSAE T29 Electric Drivetrain Assembly"
                 data-lightbox-caption="Dual EMRAX 188 electric motor and outboard planetary gearbox architecture designed for higher mounting stiffness, concentricity, lighter chassis packaging, and independent gearbox serviceability.">
                 <figcaption class="artifact-top">
                   <span class="artifact-title">UWFSAE T29 electric drivetrain assembly</span>
                   <span class="artifact-desc">Dual EMRAX 188 motors with outboard planetary gearboxes improving
                     stiffness, packaging, and serviceability.</span>
                 </figcaption>
-                <div class="artifact-stage artifact-stage-padded">
-                  <img src="images/t29-assy.PNG"
+                <div class="artifact-stage artifact-stage-padded artifact-stage-wide">
+                  <img src="images/web/t29-assy.webp" width="1600" height="626"
                     alt="CAD rendering of UWFSAE T29 electric drivetrain with EMRAX 188 motors and outboard planetary gearboxes"
                     loading="lazy">
                 </div>
@@ -378,7 +373,6 @@
 
             <figure class="tile bento-cell artifact-cell">
               <button class="artifact-trigger" type="button" data-lightbox-src="images/t28-gbox-cnc.PNG"
-                data-lightbox-title="CNC-Machined Gearbox Mounting Plate"
                 data-lightbox-caption="Multi-setup pocketed aluminum gearbox mounting plate programmed and machined on a Haas CNC mill for the University of Washington Formula SAE electric vehicle.">
                 <figcaption class="artifact-top">
                   <span class="artifact-title">Haas CNC gearbox mounting plate</span>
@@ -386,31 +380,14 @@
                     electric drivetrain.</span>
                 </figcaption>
                 <div class="artifact-stage">
-                  <img src="images/t28-gbox-cnc.PNG"
+                  <img src="images/web/t28-gbox-cnc.webp" width="800" height="394"
                     alt="Close-up photograph of CNC-machined aluminum gearbox mounting plate" loading="lazy">
                 </div>
               </button>
             </figure>
 
             <figure class="tile bento-cell artifact-cell">
-              <button class="artifact-trigger" type="button" data-lightbox-src="images/t28-motorgbox-analysis.PNG"
-                data-lightbox-title="Drivetrain Mount Structural FEA"
-                data-lightbox-caption="ANSYS equivalent von-Mises stress analysis under combined 2.5G cornering, 3G bump, and full dual-motor torque loading to validate safety factors while minimizing mass.">
-                <figcaption class="artifact-top">
-                  <span class="artifact-title">Motor &amp; gearbox mount structural FEA</span>
-                  <span class="artifact-desc">Combined 2.5G cornering, 3G bump, and peak torque von-Mises stress
-                    validation in ANSYS.</span>
-                </figcaption>
-                <div class="artifact-stage">
-                  <img src="images/t28-motorgbox-analysis.PNG"
-                    alt="ANSYS finite element stress analysis of motor and gearbox mounting brackets" loading="lazy">
-                </div>
-              </button>
-            </figure>
-
-            <figure class="tile bento-cell artifact-cell">
               <button class="artifact-trigger" type="button" data-lightbox-src="images/spindle-test-fixture.PNG"
-                data-lightbox-title="Steer Yoke Spindle Fatigue Test Fixture"
                 data-lightbox-caption="Cylinder-actuated reverse-loading test fixture engineered at Terex (Genie) to compare fatigue life of pre-heated versus non-pre-heated spindle weld joints.">
                 <figcaption class="artifact-top">
                   <span class="artifact-title">Steer yoke fatigue test fixture</span>
@@ -418,7 +395,7 @@
                     across weld pre-heat processes.</span>
                 </figcaption>
                 <div class="artifact-stage artifact-stage-padded">
-                  <img src="images/spindle-test-fixture.PNG"
+                  <img src="images/web/spindle-test-fixture.webp" width="800" height="558"
                     alt="CAD assembly of hydraulic cylinder-actuated fatigue test fixture for steer yoke spindles"
                     loading="lazy">
                 </div>
@@ -426,8 +403,37 @@
             </figure>
 
             <figure class="tile bento-cell artifact-cell">
+              <button class="artifact-trigger" type="button" data-lightbox-src="images/t28-motorgbox-analysis.PNG"
+                data-lightbox-caption="ANSYS equivalent von-Mises stress analysis under combined 2.5G cornering, 3G bump, and full dual-motor torque loading to validate safety factors while minimizing mass.">
+                <figcaption class="artifact-top">
+                  <span class="artifact-title">Motor &amp; gearbox mount structural FEA</span>
+                  <span class="artifact-desc">Combined 2.5G cornering, 3G bump, and peak torque von-Mises stress
+                    validation in ANSYS.</span>
+                </figcaption>
+                <div class="artifact-stage artifact-stage-padded artifact-stage-tall">
+                  <img src="images/web/t28-motorgbox-analysis.webp" width="661" height="1028"
+                    alt="ANSYS finite element stress analysis of motor and gearbox mounting brackets" loading="lazy">
+                </div>
+              </button>
+            </figure>
+
+            <figure class="tile bento-cell artifact-cell">
+              <button class="artifact-trigger" type="button" data-lightbox-src="images/capstone-testing.PNG"
+                data-lightbox-caption="Physical shear testing fixture mounted in an Instron load frame to determine the optimal adhesive and mechanical lap-joint configuration for composite panel walls.">
+                <figcaption class="artifact-top">
+                  <span class="artifact-title">Instron composite lap-joint testing</span>
+                  <span class="artifact-desc">Destructive shear testing on an Instron load frame to optimize composite
+                    battery enclosure joint design.</span>
+                </figcaption>
+                <div class="artifact-stage artifact-stage-padded artifact-stage-tall">
+                  <img src="images/web/capstone-testing.webp" width="587" height="963"
+                    alt="Composite panel lap joint mounted in an Instron mechanical testing machine" loading="lazy">
+                </div>
+              </button>
+            </figure>
+
+            <figure class="tile bento-cell artifact-cell">
               <button class="artifact-trigger" type="button" data-lightbox-src="images/genie-kingpin.PNG"
-                data-lightbox-title="King Pin Retention Redesign"
                 data-lightbox-caption="Redesigned mechanical retention assembly at Terex (Genie) replacing a legacy banjo bolt configuration to eliminate installation-driven field failures.">
                 <figcaption class="artifact-top">
                   <span class="artifact-title">King pin retention mechanism</span>
@@ -435,7 +441,7 @@
                     failures from installation variance.</span>
                 </figcaption>
                 <div class="artifact-stage artifact-stage-padded">
-                  <img src="images/genie-kingpin.PNG"
+                  <img src="images/web/genie-kingpin.webp" width="800" height="802"
                     alt="CAD section view of redesigned king pin retention plate on axle and yoke assembly"
                     loading="lazy">
                 </div>
@@ -444,7 +450,6 @@
 
             <figure class="tile bento-cell artifact-cell">
               <button class="artifact-trigger" type="button" data-lightbox-src="images/capstone-model.PNG"
-                data-lightbox-title="FSAE Composite Battery Enclosure CAD"
                 data-lightbox-caption="Carbon-fiber plain weave, foam core, and Kevlar composite battery box enclosure reducing structural weight by 13% versus the legacy aluminum enclosure.">
                 <figcaption class="artifact-top">
                   <span class="artifact-title">FSAE composite battery box</span>
@@ -452,34 +457,18 @@
                     meeting FSAE structural rules.</span>
                 </figcaption>
                 <div class="artifact-stage artifact-stage-padded">
-                  <img src="images/capstone-model.PNG"
+                  <img src="images/web/capstone-model.webp" width="603" height="975"
                     alt="CAD rendering of FSAE composite battery box and internal cell modules" loading="lazy">
-                </div>
-              </button>
-            </figure>
-
-            <figure class="tile bento-cell artifact-cell bento-cell-wide">
-              <button class="artifact-trigger" type="button" data-lightbox-src="images/capstone-testing.PNG"
-                data-lightbox-title="Instron Lap-Joint Shear Testing"
-                data-lightbox-caption="Physical shear testing fixture mounted in an Instron load frame to determine the optimal adhesive and mechanical lap-joint configuration for composite panel walls.">
-                <figcaption class="artifact-top">
-                  <span class="artifact-title">Instron composite lap-joint testing</span>
-                  <span class="artifact-desc">Destructive shear testing on an Instron load frame to optimize composite
-                    battery enclosure joint design.</span>
-                </figcaption>
-                <div class="artifact-stage artifact-stage-wide">
-                  <img src="images/capstone-testing.PNG"
-                    alt="Composite panel lap joint mounted in an Instron mechanical testing machine" loading="lazy">
                 </div>
               </button>
             </figure>
           </div>
         </section>
 
-        <!-- Technical Specifications -->
+        <!-- Skills & Certifications -->
         <section class="tile track-section" id="specs" data-track-section="specs" aria-labelledby="specs-heading">
           <div class="section-head">
-            <h2 id="specs-heading" class="section-title">Technical specifications</h2>
+            <h2 id="specs-heading" class="section-title">Skills &amp; certifications</h2>
           </div>
 
           <dl class="spec-ledger">
@@ -523,7 +512,7 @@
         <a href="https://www.linkedin.com/in/hsushengko/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         <a href="https://github.com/jko0401" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="cv/JohnsonKo_resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
-        <a href="https://www.johnsonko.com" target="_blank" rel="noopener noreferrer">Visuals</a>
+        <a href="https://www.johnsonko.com" target="_blank" rel="noopener noreferrer">Creative</a>
       </nav>
     </div>
   </footer>
@@ -533,18 +522,20 @@
     <div class="lightbox-shell">
       <div class="lightbox-bar">
         <h3 id="lightbox-title" class="lightbox-title"></h3>
-        <button class="lightbox-close" type="button" id="lightbox-close" aria-label="Close inspection view">
-          Close &times;
-        </button>
+        <div class="lightbox-actions">
+          <a class="lightbox-original" id="lightbox-original" href="#" target="_blank" rel="noopener noreferrer">Open
+            original &nearr;</a>
+          <button class="lightbox-close" type="button" id="lightbox-close" autofocus>Close &times;</button>
+        </div>
       </div>
       <div class="lightbox-media">
-        <img id="lightbox-img" src="" alt="">
+        <img id="lightbox-img" alt="">
       </div>
       <p id="lightbox-caption" class="lightbox-caption"></p>
     </div>
   </dialog>
 
-  <script src="scripts/main.js?v=10"></script>
+  <script src="scripts/main.js?v=11"></script>
 </body>
 
 </html>

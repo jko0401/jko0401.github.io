@@ -204,6 +204,7 @@
       const isTarget = button.dataset.galleryTab === targetKey;
       button.classList.toggle("is-active", isTarget);
       button.setAttribute("aria-selected", String(isTarget));
+      button.tabIndex = isTarget ? 0 : -1;
     });
 
     Object.entries(panels).forEach(([key, panel]) => {
@@ -214,9 +215,24 @@
     });
   }
 
-  tabButtons.forEach((button) => {
+  tabButtons.forEach((button, index) => {
     button.addEventListener("click", () => {
       activateGalleryTab(button.dataset.galleryTab);
+    });
+
+    button.addEventListener("keydown", (event) => {
+      const last = tabButtons.length - 1;
+      const nextIndex = {
+        ArrowRight: index === last ? 0 : index + 1,
+        ArrowLeft: index === 0 ? last : index - 1,
+        Home: 0,
+        End: last,
+      }[event.key];
+      if (nextIndex === undefined) return;
+
+      event.preventDefault();
+      activateGalleryTab(tabButtons[nextIndex].dataset.galleryTab);
+      tabButtons[nextIndex].focus();
     });
   });
 
@@ -231,16 +247,19 @@
   const lightboxImg = document.getElementById("lightbox-img");
   const lightboxTitle = document.getElementById("lightbox-title");
   const lightboxCaption = document.getElementById("lightbox-caption");
+  const lightboxOriginal = document.getElementById("lightbox-original");
   const lightboxClose = document.getElementById("lightbox-close");
 
   if (lightbox && lightboxImg && lightboxTitle && lightboxCaption) {
     document.querySelectorAll(".artifact-trigger").forEach((trigger) => {
       trigger.addEventListener("click", () => {
         const imgEl = trigger.querySelector("img");
+        const titleEl = trigger.querySelector(".artifact-title");
         lightboxImg.src = trigger.dataset.lightboxSrc || "";
         lightboxImg.alt = imgEl ? imgEl.alt : "";
-        lightboxTitle.textContent = trigger.dataset.lightboxTitle || "";
+        lightboxTitle.textContent = titleEl ? titleEl.textContent : "";
         lightboxCaption.textContent = trigger.dataset.lightboxCaption || "";
+        if (lightboxOriginal) lightboxOriginal.href = trigger.dataset.lightboxSrc || "";
         lightbox.showModal();
       });
     });
